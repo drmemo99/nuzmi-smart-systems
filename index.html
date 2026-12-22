@@ -1,0 +1,3312 @@
+
+Gemini
+محادثة جديدة
+المكتبة
+الصور
+مجدوَل
+تخصيص
+
+المزيد
+دفتر ملاحظات جديد
+تصميم نظام مبيعات
+تقييم ساعة W&O X8+ Ultra
+تحويل مشروع Flutter إلى APK
+البحث عن قاعدة البيانات
+ترجمة رسالة صوتية عفوية
+تركيب وتكييف سيارة فيات 131
+حل مشكلة حزم Visual C++
+طريقتي تنزيل موقع وقاعدة بياناته
+رفع موقع فلاتر على دومين
+حل مشكلة نقص ملف flutter_windows.dll
+زيجات الفنانات المصريات الأكثر عدداً
+أسباب تلف عمود الكامة وتكلفة العمرة لفيات 131
+برومبت مشروع عيادة طبية أونلاين
+دليل استخدام Angular في VS Code
+نبذة عن الممثلة هيدي كرم
+حل مشكلة Context في Flutter
+تعريف بالذكاء الاصطناعي
+ترتيب ترامب الرئاسي بأمريكا
+تصميم بوست لبرنامج الصيدليات
+حل مشكلة استيراد ملف CSV في PostgreSQL
+Fixing pgAdmin Data Import Failures
+توليد كود SQL لإضافة الأدوية
+ربط جهاز عميل بقاعدة بيانات PostgreSQL
+حل مشكلة خطأ ملف DLL
+تحديد نوع القائمة المستخدمة
+فلاتر مشروع
+تعويض صرف العلاج للمريض
+مقارنة ريدمي نوت 15 المصرى والصيني
+تخطيط وتصميم تطبيق صُحبة الديني
+تحية وبداية المحادثة
+اقتراحات أسماء مشروع فلاتر
+حل تحذير متغير C\# غير مستخدم
+دعم نفسي لضغط الشغل والوحدة
+محادثة مع Gemini
+عاوزك تصمم لى نظام بيع ينفع لجميع الانشطة العامة زى السوبر ماركت و محلات العامة وبيكون فى النظام كل الادوات المطلوبة العالمية وجميع الشاشات المطلوبة ارسل لى التفاصيل الاول الى هتعملها ولو فى اقترحات قبل التنفيذ ويكون للنظام شاشة دخول وصلاحيات
+
+أهلاً بك يا محمود! تصميم نظام نقاط بيع (POS) عام يخدم السوبر ماركت والمحلات المتنوعة مع صلاحيات دقيقة وأدوات بمستوى عالمي فكرة ممتازة، وبما إن لك خبرة سابقة في بناء أنظمة إدارة ومخزون متعددة الفروع (مثل saidalytek وPharmacyDB) والاعتماد على PostgreSQL محلياً أو عبر Supabase، فالأفضل نبني التصميم ده على أساس معماري يسهل نقله لـ Flutter أو C#/.NET حسب اللي هتختاره وقت التنفيذ.   
+ملخّص المعلومات المحفوظة
+
+فيما يلي التصور الكامل للشاشات، الصلاحيات، والمقترحات المعمارية قبل كتابة أي كود.
+
+1. شاشة الدخول ونظام الصلاحيات (Auth & RBAC)
+شاشة الدخول (Login): دعم اختيار الفرع/الوردية (اختياري للمدير)، إدخال اسم المستخدم/الكود + كلمة المرور، مع خيار PIN سريع للكاشير لتبديل الجلسات بسرعة دون إغلاق الفاتورة المفتوحة.
+
+نظام الصلاحيات (Role-Based + Granular Permissions):
+
+الأدوار الافتراضية: مالك/مدير عام، مدير فرع، محاسب، كاشير، أمين مخزن.
+
+صلاحيات تفصيلية (Action-level): تعديل السعر أثناء البيع، تطبيق خصم يتجاوز حد معين، حذف صنف من الفاتورة، إصدار مرتجع، عرض تكلفة الشراء/هامش الربح، إغلاق الوردية بمطابقة العجز/الزيادة، وأخذ نسخة احتياطية.
+
+سجل المراقبة (Audit Log): تسجيل تلقائي لكل عملية حساسة (من عدّل السعر، من ألغى فاتورة، وقت الطباعة، والفرع).
+
+2. الخريطة الكاملة للشاشات المطلوبة
+الوحدة	الشاشات الأساسية	أبرز الأدوات العالمية فيها
+نقطة البيع (POS)	شاشة البيع السريع، تعليق/استرجاع الفواتير، شاشة الدفع المتعدد	قراءة باركود + ميزان إلكتروني، بحث فوري، فواتير معلقة، طباعة حرارية (80mm/58mm)، إيصال إلكتروني/QR
+الأصناف والوحدات	بطاقة الصنف، شجرة التصنيفات، طباعة ملصقات الباركود	وحدات متعددة (كرتونة/شريط/قطعة) بمعامل تحويل، أسعار متعددة (جملة/نصف جملة/قطاعي)، تواريخ صلاحية/تشغيلة (Batch)
+المخزون والمشتريات	فواتير الشراء، مرتجع شراء، الجرد الدوري/المستمر، التسويات، التحويل بين الفروع	متوسط مرجح (Weighted Average) أو FIFO، تنبيه حد الطلب، استيراد/تصدير Excel
+العملاء والموردون	دليل العملاء، دليل الموردين، سندات القبض والصرف، كشف حساب	حد ائتماني، سجل مديونيات، ربط سريع بالبيع الآجل
+الخزينة والورديات	فتح/إغلاق الوردية، حركة الخزينة، المصروفات	تسوية نقدي + شبكة/تحويل، حساب الفارق (عجز/زيادة) عند الإغلاق
+التقارير والتحليلات	المبيعات والأرباح، حركة صنف، الأصناف الراكدة، تقرير الورديات، الضرائب	فلاتر زمنية وفرعية، تصدير PDF/Excel، تفقيط عربي للمبالغ في الفواتير
+الإعدادات والنظام	بيانات المنشأة، الضرائب والعملة، الطابعات، المستخدمون، النسخ الاحتياطي	دعم تعدد الفروع، وضع العمل Offline مع مزامنة لاحقة، إعدادات الفاتورة
+3. مقترحات مهمة قبل التنفيذ
+فصل "نموذج البيانات العام" عن "إضافات النشاط": اجعل النواة واحدة (أصناف، وحدات، فواتير، مخزون، خزينة)، وأضف أعمدة/جداول اختيارية حسب النشاط (مثلاً: الصلاحية والـ Batch للسوبر ماركت، المقاس/اللون للملابس، الرقم التسلسلي للإلكترونيات) حتى لا يتضخم النظام أو يربك الكاشير.
+
+معامل التحويل والباركود المركب: ادعم باركود الميزان (EAN-13 للوزن أو السعر) وباركود العبوة الداخلية، مع منع خصم المخزون بالسالب إلا بصلاحية صريحة.
+
+العمل دون إنترنت (Offline-First) مع طابور مزامنة: في الفروع التي تتأثر بالإنترنت، خزّن الفواتير محلياً وادفعها إلى قاعدة البيانات المركزية (مثل PostgreSQL/Supabase) مع معالجة التعارضات برقم تسلسلي لكل جهاز.
+
+منع التلاعب المحاسبي في المرتجعات: اربط المرتجع بالفاتورة الأصلية قدر الإمكان، واجعل التعديل بعد الترحيل عبر "قيد عكسي/مرتجع" وليس حذفاً مباشراً.
+
+توحيد التقارير المالية: احسب الربح من تكلفة الصنف وقت البيع (Snapshot) وليس من سعر الشراء الحالي، حتى لا تتغير تقارير الأشهر السابقة عند تغير الأسعار.
+
+تجهيز الفوترة والعملة المحلية: اجعل إعدادات الضريبة، العملة (مثل الجنيه المصري EGP)، وتفقيط الفواتير قابلة للتخصيص من الإعدادات دون تعديل الكود.
+
+4. خطوات التنفيذ المقترحة بعد موافقتك
+تثبيت ERD (مخطط قاعدة البيانات) مع الفهارس والقيود المحاسبية.
+
+اعتماد مصفوفة الصلاحيات وشكل الفاتورة الحرارية.
+
+بناء المرحلة الأولى (MVP): الدخول والصلاحيات + الأصناف + POS + المشتريات + الوردية + التقارير الأساسية.
+
+إضافة التحويل بين الفروع، الجرد المتقدم، والمزامنة.
+
+هل نعتمد هذا التصميم ونبدأ بـ ERD وSQL لـ PostgreSQL؟
+
+نعم
+نعم، اعتمد هذا التصميم وابدأ بكتابة مخطط قاعدة البيانات ERD وجداول SQL لـ PostgreSQL مع نظام الصلاحيات.
+
+تم اعتماد التصميم، وفيما يلي مخطط العلاقات (ERD) مع سكريبت SQL جاهز لـ PostgreSQL يغطي:
+
+الفروع، المستخدمين، الأدوار، الصلاحيات التفصيلية، وسجل المراقبة (Audit Log).
+
+الأصناف والوحدات متعددة المستويات، الأسعار، والباركود (بما في ذلك دعم باركود الميزان والدفعات/الصلاحية).
+
+الورديات والخزينة.
+
+العملاء والموردين وحساباتهم.
+
+الفواتير (بيع/شراء/مرتجع) مع حفظ لقطة التكلفة وقت البيع (unit_cost_snapshot)، والمدفوعات المتعددة، وحركة المخزون (stock_ledger).
+
+ملاحظة توافق: السكريبت يستخدم GEN_RANDOM_UUID() (متاح افتراضياً في PostgreSQL 13+؛ إذا كنت ستنشره على نسخة أقدم مثل PostgreSQL 10.x فاستبدل gen_random_uuid() بـ uuid_generate_v4() بعد تفعيل uuid-ossp).
+
+1. مخطط قاعدة البيانات (ERD)
+Plaintext
+branches (1) ────< users (N) >──── (M) roles (M) >────< permissions
+   │                 │
+   │                 ├──< shifts (N) ────< cash_movements (N)
+   │                 └──< audit_logs (N)
+   │
+   ├──< stock_balances (N) >──── (1) items (1) ────< item_units (N) ────< item_barcodes (N)
+   │                                  │
+   ├──< invoices (N) ─────────────────┼────< invoice_items (N)
+   │        │                         │
+   │        └──< invoice_payments (N) └──< stock_ledger (N)
+   │
+   └──< parties (customers / suppliers) >────< invoices (N)
+2. سكريبت SQL لـ PostgreSQL
+SQL
+BEGIN;
+
+-- =========================================================
+-- 1. الفروع والمستخدمون والصلاحيات (Auth, RBAC & Audit)
+-- =========================================================
+CREATE TABLE branches (
+    id              UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    code            VARCHAR(20) NOT NULL UNIQUE,
+    name            VARCHAR(120) NOT NULL,
+    address         TEXT,
+    phone           VARCHAR(40),
+    tax_number      VARCHAR(60),
+    currency_code   CHAR(3) NOT NULL DEFAULT 'EGP',
+    is_active       BOOLEAN NOT NULL DEFAULT TRUE,
+    created_at      TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE users (
+    id              UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    branch_id       UUID REFERENCES branches(id) ON DELETE SET NULL,
+    username        VARCHAR(60) NOT NULL UNIQUE,
+    full_name       VARCHAR(120) NOT NULL,
+    password_hash   TEXT NOT NULL,
+    pin_hash        TEXT, -- لتبديل الكاشير السريع بالـ PIN
+    is_active       BOOLEAN NOT NULL DEFAULT TRUE,
+    last_login_at   TIMESTAMPTZ,
+    created_at      TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE roles (
+    id              UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    code            VARCHAR(40) NOT NULL UNIQUE, -- OWNER, MANAGER, ACCOUNTANT, CASHIER, WAREHOUSE
+    name            VARCHAR(80) NOT NULL,
+    description     TEXT
+);
+
+CREATE TABLE permissions (
+    id              UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    code            VARCHAR(80) NOT NULL UNIQUE, -- e.g. pos.discount.override, inv.return, cost.view
+    module          VARCHAR(40) NOT NULL,
+    description     TEXT
+);
+
+CREATE TABLE role_permissions (
+    role_id         UUID NOT NULL REFERENCES roles(id) ON DELETE CASCADE,
+    permission_id   UUID NOT NULL REFERENCES permissions(id) ON DELETE CASCADE,
+    PRIMARY KEY (role_id, permission_id)
+);
+
+CREATE TABLE user_roles (
+    user_id         UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    role_id         UUID NOT NULL REFERENCES roles(id) ON DELETE CASCADE,
+    PRIMARY KEY (user_id, role_id)
+);
+
+-- صلاحيات استثنائية أو حدود مالية لكل مستخدم (مثل أقصى نسبة خصم)
+CREATE TABLE user_permission_overrides (
+    user_id         UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    permission_id   UUID NOT NULL REFERENCES permissions(id) ON DELETE CASCADE,
+    is_allowed      BOOLEAN NOT NULL,
+    max_discount_pct NUMERIC(5,2),
+    PRIMARY KEY (user_id, permission_id)
+);
+
+CREATE TABLE audit_logs (
+    id              BIGSERIAL PRIMARY KEY,
+    branch_id       UUID REFERENCES branches(id) ON DELETE SET NULL,
+    user_id         UUID REFERENCES users(id) ON DELETE SET NULL,
+    action_code     VARCHAR(80) NOT NULL,
+    entity_type     VARCHAR(60) NOT NULL,
+    entity_id       VARCHAR(80),
+    before_data     JSONB,
+    after_data      JSONB,
+    ip_address      INET,
+    created_at      TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+-- =========================================================
+-- 2. التصنيفات والأصناف والوحدات والباركود
+-- =========================================================
+CREATE TABLE categories (
+    id              UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    parent_id       UUID REFERENCES categories(id) ON DELETE SET NULL,
+    name            VARCHAR(120) NOT NULL,
+    is_active       BOOLEAN NOT NULL DEFAULT TRUE
+);
+
+CREATE TABLE items (
+    id                  UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    sku                 VARCHAR(60) NOT NULL UNIQUE,
+    category_id         UUID REFERENCES categories(id) ON DELETE SET NULL,
+    name                VARCHAR(200) NOT NULL,
+    item_type           VARCHAR(20) NOT NULL DEFAULT 'STANDARD'
+                        CHECK (item_type IN ('STANDARD', 'WEIGHED', 'SERVICE', 'VARIANT')),
+    tax_rate_pct        NUMERIC(5,2) NOT NULL DEFAULT 0.00 CHECK (tax_rate_pct >= 0),
+    track_expiry        BOOLEAN NOT NULL DEFAULT FALSE,
+    track_serial        BOOLEAN NOT NULL DEFAULT FALSE,
+    allow_negative_stock BOOLEAN NOT NULL DEFAULT FALSE,
+    attributes_json     JSONB NOT NULL DEFAULT '{}'::jsonb, -- مقاس/لون/إضافات حسب النشاط
+    is_active           BOOLEAN NOT NULL DEFAULT TRUE,
+    created_at          TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE item_units (
+    id                  UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    item_id             UUID NOT NULL REFERENCES items(id) ON DELETE CASCADE,
+    unit_name           VARCHAR(40) NOT NULL, -- قطعة، شريط، كرتونة، كيلو
+    conversion_factor   NUMERIC(14,4) NOT NULL CHECK (conversion_factor > 0), -- كم وحدة أساسية تساوي
+    is_base_unit        BOOLEAN NOT NULL DEFAULT FALSE,
+    retail_price        NUMERIC(14,4) NOT NULL DEFAULT 0 CHECK (retail_price >= 0),
+    wholesale_price     NUMERIC(14,4) NOT NULL DEFAULT 0 CHECK (wholesale_price >= 0),
+    half_wholesale_price NUMERIC(14,4) NOT NULL DEFAULT 0 CHECK (half_wholesale_price >= 0),
+    min_price           NUMERIC(14,4) NOT NULL DEFAULT 0 CHECK (min_price >= 0),
+    UNIQUE (item_id, unit_name)
+);
+
+CREATE TABLE item_barcodes (
+    id              UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    item_id         UUID NOT NULL REFERENCES items(id) ON DELETE CASCADE,
+    item_unit_id    UUID NOT NULL REFERENCES item_units(id) ON DELETE CASCADE,
+    barcode         VARCHAR(64) NOT NULL UNIQUE,
+    is_scale_plu    BOOLEAN NOT NULL DEFAULT FALSE,
+    created_at      TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+-- =========================================================
+-- 3. العملاء والموردون (Parties)
+-- =========================================================
+CREATE TABLE parties (
+    id              UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    party_type      VARCHAR(15) NOT NULL CHECK (party_type IN ('CUSTOMER', 'SUPPLIER', 'BOTH')),
+    code            VARCHAR(40) UNIQUE,
+    name            VARCHAR(180) NOT NULL,
+    phone           VARCHAR(40),
+    tax_number      VARCHAR(60),
+    credit_limit    NUMERIC(14,2) NOT NULL DEFAULT 0 CHECK (credit_limit >= 0),
+    balance_cache   NUMERIC(14,2) NOT NULL DEFAULT 0, -- موجب = عليه لنا، سالب = لنا عليه (يُضبط بالقيود)
+    is_active       BOOLEAN NOT NULL DEFAULT TRUE,
+    created_at      TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+-- =========================================================
+-- 4. الورديات والخزينة (Shifts & Cash)
+-- =========================================================
+CREATE TABLE shifts (
+    id                  UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    branch_id           UUID NOT NULL REFERENCES branches(id),
+    user_id             UUID NOT NULL REFERENCES users(id),
+    status              VARCHAR(15) NOT NULL DEFAULT 'OPEN' CHECK (status IN ('OPEN', 'CLOSED')),
+    opening_cash        NUMERIC(14,2) NOT NULL DEFAULT 0,
+    expected_cash       NUMERIC(14,2),
+    closing_cash_actual NUMERIC(14,2),
+    cash_variance       NUMERIC(14,2), -- الفارق (عجز/زيادة)
+    opened_at           TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    closed_at           TIMESTAMPTZ,
+    notes               TEXT
+);
+
+CREATE TABLE cash_movements (
+    id              UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    branch_id       UUID NOT NULL REFERENCES branches(id),
+    shift_id        UUID REFERENCES shifts(id) ON DELETE SET NULL,
+    party_id        UUID REFERENCES parties(id) ON DELETE SET NULL,
+    movement_type   VARCHAR(20) NOT NULL
+                    CHECK (movement_type IN ('RECEIPT', 'PAYMENT', 'EXPENSE', 'DEPOSIT', 'WITHDRAWAL')),
+    payment_method  VARCHAR(20) NOT NULL DEFAULT 'CASH'
+                    CHECK (payment_method IN ('CASH', 'CARD', 'TRANSFER', 'WALLET')),
+    amount          NUMERIC(14,2) NOT NULL CHECK (amount > 0),
+    reference_no    VARCHAR(80),
+    notes           TEXT,
+    created_by      UUID NOT NULL REFERENCES users(id),
+    created_at      TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+-- =========================================================
+-- 5. الفواتير والمدفوعات (Invoices & Payments)
+-- =========================================================
+CREATE TABLE invoices (
+    id                  UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    branch_id           UUID NOT NULL REFERENCES branches(id),
+    shift_id            UUID REFERENCES shifts(id) ON DELETE SET NULL,
+    party_id            UUID REFERENCES parties(id) ON DELETE SET NULL,
+    parent_invoice_id   UUID REFERENCES invoices(id) ON DELETE RESTRICT, -- لربط المرتجع بالأصل
+    invoice_number      VARCHAR(50) NOT NULL,
+    invoice_type        VARCHAR(20) NOT NULL
+                        CHECK (invoice_type IN ('SALE', 'SALE_RETURN', 'PURCHASE', 'PURCHASE_RETURN', 'HOLD')),
+    status              VARCHAR(15) NOT NULL DEFAULT 'POSTED'
+                        CHECK (status IN ('DRAFT', 'HOLD', 'POSTED', 'VOIDED')),
+    price_tier          VARCHAR(20) NOT NULL DEFAULT 'RETAIL',
+    subtotal_amount     NUMERIC(14,2) NOT NULL DEFAULT 0,
+    discount_amount     NUMERIC(14,2) NOT NULL DEFAULT 0,
+    tax_amount          NUMERIC(14,2) NOT NULL DEFAULT 0,
+    total_amount        NUMERIC(14,2) NOT NULL DEFAULT 0,
+    paid_amount         NUMERIC(14,2) NOT NULL DEFAULT 0,
+    due_amount          NUMERIC(14,2) NOT NULL DEFAULT 0,
+    created_by          UUID NOT NULL REFERENCES users(id),
+    created_at          TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    UNIQUE (branch_id, invoice_number)
+);
+
+CREATE TABLE invoice_items (
+    id                  UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    invoice_id          UUID NOT NULL REFERENCES invoices(id) ON DELETE CASCADE,
+    item_id             UUID NOT NULL REFERENCES items(id) ON DELETE RESTRICT,
+    item_unit_id        UUID NOT NULL REFERENCES item_units(id) ON DELETE RESTRICT,
+    batch_code          VARCHAR(60),
+    expiry_date         DATE,
+    serial_number       VARCHAR(100),
+    quantity            NUMERIC(14,4) NOT NULL CHECK (quantity > 0),
+    unit_price          NUMERIC(14,4) NOT NULL CHECK (unit_price >= 0),
+    unit_cost_snapshot  NUMERIC(14,4) NOT NULL DEFAULT 0, -- تكلفة الوحدة وقت العملية لحساب الربح بدقة
+    discount_amount     NUMERIC(14,2) NOT NULL DEFAULT 0,
+    tax_amount          NUMERIC(14,2) NOT NULL DEFAULT 0,
+    line_total          NUMERIC(14,2) NOT NULL DEFAULT 0
+);
+
+CREATE TABLE invoice_payments (
+    id              UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    invoice_id      UUID NOT NULL REFERENCES invoices(id) ON DELETE CASCADE,
+    payment_method  VARCHAR(20) NOT NULL CHECK (payment_method IN ('CASH', 'CARD', 'TRANSFER', 'WALLET', 'CREDIT')),
+    amount          NUMERIC(14,2) NOT NULL CHECK (amount > 0),
+    reference_no    VARCHAR(80),
+    paid_at         TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+-- =========================================================
+-- 6. المخزون والأرصدة ودفتر الحركة (Inventory & Ledger)
+-- =========================================================
+CREATE TABLE stock_balances (
+    branch_id           UUID NOT NULL REFERENCES branches(id) ON DELETE CASCADE,
+    item_id             UUID NOT NULL REFERENCES items(id) ON DELETE CASCADE,
+    qty_base            NUMERIC(14,4) NOT NULL DEFAULT 0, -- بالوحدة الأساسية
+    avg_cost_base       NUMERIC(14,4) NOT NULL DEFAULT 0, -- متوسط مرجح للوحدة الأساسية
+    reorder_level_base  NUMERIC(14,4) NOT NULL DEFAULT 0,
+    updated_at          TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    PRIMARY KEY (branch_id, item_id)
+);
+
+CREATE TABLE stock_ledger (
+    id              BIGSERIAL PRIMARY KEY,
+    branch_id       UUID NOT NULL REFERENCES branches(id),
+    item_id         UUID NOT NULL REFERENCES items(id),
+    delta_qty_base  NUMERIC(14,4) NOT NULL, -- موجب دخول، سالب خروج
+    unit_cost_base  NUMERIC(14,4) NOT NULL DEFAULT 0,
+    batch_code      VARCHAR(60),
+    expiry_date     DATE,
+    ref_type        VARCHAR(30) NOT NULL, -- INVOICE, TRANSFER, ADJUSTMENT, COUNT
+    ref_id          UUID,
+    created_by      UUID REFERENCES users(id),
+    created_at      TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+-- =========================================================
+-- 7. الفهارس الأساسية (Performance Indexes)
+-- =========================================================
+CREATE INDEX idx_item_barcodes_barcode ON item_barcodes(barcode);
+CREATE INDEX idx_invoices_branch_created ON invoices(branch_id, created_at DESC);
+CREATE INDEX idx_invoices_party ON invoices(party_id);
+CREATE INDEX idx_stock_ledger_item_branch ON stock_ledger(item_id, branch_id, created_at DESC);
+CREATE INDEX idx_audit_logs_entity ON audit_logs(entity_type, entity_id, created_at DESC);
+
+-- =========================================================
+-- 8. بيانات أولية للأدوار والصلاحيات (Seed)
+-- =========================================================
+INSERT INTO roles (code, name, description) VALUES
+    ('OWNER',      'مالك / مدير عام', 'صلاحيات كاملة على جميع الفروع والإعدادات'),
+    ('MANAGER',    'مدير فرع',       'إدارة الفرع، الورديات، المرتجعات، والتقارير'),
+    ('ACCOUNTANT', 'محاسب',          'التقارير المالية، الموردين، الخزينة، والمطابقات'),
+    ('CASHIER',    'كاشير',          'نقطة البيع، تعليق الفواتير، وإغلاق ورديته'),
+    ('WAREHOUSE',  'أمين مخزن',      'المشتريات، الجرد، التحويلات، والباركود');
+
+INSERT INTO permissions (code, module, description) VALUES
+    ('pos.sell',                'POS',       'إتمام فواتير البيع'),
+    ('pos.hold',                  'POS',       'تعليق واسترجاع الفواتير'),
+    ('pos.price.edit',            'POS',       'تعديل سعر الصنف أثناء البيع'),
+    ('pos.discount.override',     'POS',       'تجاوز الحد الافتراضي للخصم'),
+    ('pos.line.delete',           'POS',       'حذف صنف من الفاتورة الجارية'),
+    ('invoice.return',            'INVOICE',   'إصدار مرتجع بيع أو شراء'),
+    ('invoice.void',              'INVOICE',   'إلغاء فاتورة مرحّلة'),
+    ('cost.view',                 'INVENTORY', 'عرض تكلفة الشراء وهامش الربح'),
+    ('stock.adjust',              'INVENTORY', 'تسوية وجرد المخزون'),
+    ('stock.transfer',            'INVENTORY', 'التحويل بين الفروع'),
+    ('shift.close_others',        'CASH',      'إغلاق وردية مستخدم آخر'),
+    ('users.manage',              'AUTH',      'إدارة المستخدمين والأدوار والصلاحيات'),
+    ('backup.manage',             'SYSTEM',    'أخذ واستعادة النسخ الاحتياطية');
+
+-- منح المالك كل الصلاحيات
+INSERT INTO role_permissions (role_id, permission_id)
+SELECT r.id, p.id FROM roles r CROSS JOIN permissions p WHERE r.code = 'OWNER';
+
+-- صلاحيات الكاشير الافتراضية
+INSERT INTO role_permissions (role_id, permission_id)
+SELECT r.id, p.id
+FROM roles r
+JOIN permissions p ON p.code IN ('pos.sell', 'pos.hold', 'pos.line.delete')
+WHERE r.code = 'CASHIER';
+
+COMMIT;
+3. قواعد التحقق في طبقة التطبيق/قاعدة البيانات
+تقييم الصلاحية النهائية: COALESCE(override.is_allowed, role_has_permission) مع التحقق من max_discount_pct قبل اعتماد أي خصم في الفاتورة.
+
+منع التلاعب في المخزون: لا تحدّث stock_balances يدوياً من الواجهة؛ اجعل التحديث عبر دالة/إجراء (Transaction) يسجّل في stock_ledger ثم يحدّث stock_balances ويحترم allow_negative_stock.
+
+الربط بـ Offline Sync: أضف عمود client_uuid (أو sync_status) على invoices وshifts إذا كنت ستبني طابور مزامنة من أجهزة متعددة الفروع.
+
+هل ننتقل إلى دالة ترحيل الفاتورة وتحديث المخزون (PL/pgSQL) أم تصميم واجهة POS؟
+
+نعم
+ارسل لى صور للمشروع بالمواصفات المرسلة
+
+، من إنشاء الذكاء الاصطناعي
+ارسل صور المشروع كامل
+
+، من إنشاء الذكاء الاصطناعي
+وباقى الشاشات
+
+بناءً على الصورتين السابقتين اللتين عرضتا شاشة البيع السريع (POS)، الدخول بالـ PIN، إدارة المخزون، ولوحة التحكم، لا يمكنني توليد صور إضافية لبقية الشاشات مباشرة داخل هذه المحادثة (لأن أداة توليد الصور غير مفعّلة هنا). لكن يمكنك أخذ المواصفات التفصيلية أدناه وتمريرها مباشرة لأي أداة تصميم/توليد واجهات (أو مصمم UI/UX) لتخرج بنفس الهوية الداكنة وبطاقات البيانات التي ظهرت في الصور السابقة.
+
+مواصفات باقي الشاشات لاستكمال المشروع
+شاشة المشتريات وفواتير التوريد (Purchases & GRN)
+
+اختيار المورد، الفرع، المخزن المستهدف، ورقم فاتورة المورد.
+
+جدول إدخال الأصناف بالباركود أو البحث مع تحديد الوحدة (كرتونة/شريط/قطعة)، معامل التحويل، سعر الشراء، تاريخ الصلاحية/التشغيلة (Batch)، وحساب المتوسط المرجح التلقائي.
+
+دعم السداد الجزئي أو الآجل وربطها بمرتجع المشتريات.
+
+شاشة الجرد والتسويات والتحويل بين الفروع (Stock Count & Transfers)
+
+شاشة جرد بالباركود أو قارئ محمول (Hand-held/Mobile) تعرض الرصيد الدفتري مقابل الفعلي وتحسب الفارق تلقائياً.
+
+شاشة تحويل مخزني بين الفروع بحالة (Draft / In-Transit / Received) لمنع ازدواج الخصم أو الفقد.
+
+شاشة إهلاك/تسوية مخزنية مرتبطة بصلاحية stock.adjust وسجل audit_logs.
+
+شاشة العملاء والموردين وكشف الحساب (Parties & Ledger)
+
+ملف العميل/المورد مع الحد الائتماني، الرصيد الحالي، وسجل الفواتير غير المسددة.
+
+شاشة سندات القبض والصرف (نقدي، شبكة، تحويل، محفظة) مع تحديث فوري للمديونية.
+
+شاشة الخزينة وإغلاق الوردية (Shifts & Cash Drawer)
+
+ملخص الوردية: رصيد الفتح، إجمالي المبيعات النقدية، الشبكة، المرتجعات، المصروفات، والمبالغ المسحوبة/المودعة.
+
+إدخال النقد الفعلي وحساب الفارق (عجز/زيادة) مع إلزامية الملاحظات عند وجود فرق وتقييد الإغلاق بصلاحية shift.close_others لورديات الآخرين.
+
+شاشة طباعة الباركود والملصقات (Barcode & Label Designer)
+
+اختيار الأصناف والكميات المطلوب طباعتها، تحديد مقاس الملصق (طابعات حرارية)، وإظهار الاسم، السعر، العملة، والباركود أو باركود الميزان.
+
+شاشة الإعدادات والمزامنة والنسخ الاحتياطي (Settings, Offline Sync & Backup)
+
+بيانات المنشأة، الضرائب، العملة، إعدادات الفاتورة الحرارية (80mm/58mm)، وتفقيط المبالغ.
+
+مراقبة طابور المزامنة (Offline Queue) وحالة الاتصال بقاعدة البيانات المركزية مع إعادة المحاولة وحل التعارضات.
+
+إدارة النسخ الاحتياطية لـ PostgreSQL وسجل العمليات الحساسة (Audit Log).
+
+هل تريد كتابة دالة PL/pgSQL لترحيل الفاتورة وتحديث المخزون والوردية؟
+
+نعم
+نعم وارسل لى صور الشاشات
+
+إليك 4 شاشات إضافية من النظام بنفس الهوية الداكنة وتنسيق البطاقات (المشتريات وفواتير التوريد، الجرد والتحويل بين الفروع، العملاء والموردون وكشف الحساب، والخزينة وإغلاق الوردية)، وبعدها مباشرة دالة PL/pgSQL الكاملة لترحيل فاتورة البيع وتحديث المخزون والوردية.
+
+، من إنشاء الذكاء الاصطناعي
+، من إنشاء الذكاء الاصطناعي
+، من إنشاء الذكاء الاصطناعي
+، من إنشاء الذكاء الاصطناعي
+دالة ترحيل فاتورة البيع (PL/pgSQL)
+تتكفل هذه الدالة بتنفيذ العملية كاملة داخل Transaction واحدة:
+
+التحقق من أن الوردية مفتوحة وتابعة لنفس الفرع.
+
+التحقق من كل صنف وتحويل الكمية إلى الوحدة الأساسية عبر conversion_factor.
+
+التحقق من توفر الرصيد في stock_balances (إلا إذا كان allow_negative_stock = TRUE).
+
+حفظ لقطة التكلفة وقت البيع (unit_cost_snapshot) داخل invoice_items.
+
+تسجيل حركة الخروج في stock_ledger وتحديث stock_balances.
+
+تسجيل المدفوعات وتحديث balance_cache للعميل في حالة البيع الآجل.
+
+تسجيل العملية في audit_logs.
+
+SQL
+CREATE OR REPLACE FUNCTION fn_post_sale_invoice(
+    p_invoice_id UUID,
+    p_user_id    UUID
+)
+RETURNS JSONB
+LANGUAGE plpgsql
+AS $$
+DECLARE
+    v_inv           RECORD;
+    v_shift_status  VARCHAR(15);
+    v_line          RECORD;
+    v_qty_base      NUMERIC(14,4);
+    v_current_qty   NUMERIC(14,4);
+    v_avg_cost_base NUMERIC(14,4);
+    v_allow_neg     BOOLEAN;
+    v_credit_amount NUMERIC(14,2) := 0;
+BEGIN
+    -- 1) قفل سجل الفاتورة والتحقق من حالتها
+    SELECT * INTO v_inv
+    FROM invoices
+    WHERE id = p_invoice_id
+    FOR UPDATE;
+
+    IF NOT FOUND THEN
+        RAISE EXCEPTION 'الفاتورة غير موجودة: %', p_invoice_id;
+    END IF;
+
+    IF v_inv.invoice_type <> 'SALE' THEN
+        RAISE EXCEPTION 'نوع الفاتورة غير مدعوم في هذه الدالة: %', v_inv.invoice_type;
+    END IF;
+
+    IF v_inv.status NOT IN ('DRAFT', 'HOLD') THEN
+        RAISE EXCEPTION 'لا يمكن ترحيل فاتورة في الحالة الحالية: %', v_inv.status;
+    END IF;
+
+    -- 2) التحقق من أن الوردية مفتوحة
+    IF v_inv.shift_id IS NULL THEN
+        RAISE EXCEPTION 'يجب ربط فاتورة البيع بوردية مفتوحة.';
+    END IF;
+
+    SELECT status INTO v_shift_status
+    FROM shifts
+    WHERE id = v_inv.shift_id AND branch_id = v_inv.branch_id;
+
+    IF v_shift_status IS NULL OR v_shift_status <> 'OPEN' THEN
+        RAISE EXCEPTION 'الوردية مغلقة أو لا تنتمي لهذا الفرع.';
+    END IF;
+
+    -- 3) المرور على أصناف الفاتورة وخصم المخزون
+    FOR v_line IN
+        SELECT ii.*, iu.conversion_factor, i.allow_negative_stock, i.name AS item_name
+        FROM invoice_items ii
+        JOIN item_units iu ON iu.id = ii.item_unit_id
+        JOIN items i ON i.id = ii.item_id
+        WHERE ii.invoice_id = p_invoice_id
+    LOOP
+        v_qty_base  := v_line.quantity * v_line.conversion_factor;
+        v_allow_neg := v_line.allow_negative_stock;
+
+        -- التأكد من وجود سجل رصيد للصنف في الفرع
+        INSERT INTO stock_balances (branch_id, item_id, qty_base, avg_cost_base)
+        VALUES (v_inv.branch_id, v_line.item_id, 0, 0)
+        ON CONFLICT (branch_id, item_id) DO NOTHING;
+
+        SELECT qty_base, avg_cost_base
+        INTO v_current_qty, v_avg_cost_base
+        FROM stock_balances
+        WHERE branch_id = v_inv.branch_id AND item_id = v_line.item_id
+        FOR UPDATE;
+
+        -- منع السالب إذا لم يُسمح به
+        IF NOT v_allow_neg AND (v_current_qty - v_qty_base) < 0 THEN
+            RAISE EXCEPTION 'الرصيد غير كافٍ للصنف "%" (المتاح: %، المطلوب: %)',
+                v_line.item_name, v_current_qty, v_qty_base;
+        END IF;
+
+        -- حفظ لقطة التكلفة وقت البيع لحساب الأرباح بدقة لاحقاً
+        UPDATE invoice_items
+        SET unit_cost_snapshot = v_avg_cost_base * v_line.conversion_factor
+        WHERE id = v_line.id;
+
+        -- تسجيل الحركة في دفتر المخزون
+        INSERT INTO stock_ledger (
+            branch_id, item_id, delta_qty_base, unit_cost_base,
+            batch_code, expiry_date, ref_type, ref_id, created_by
+        ) VALUES (
+            v_inv.branch_id, v_line.item_id, -v_qty_base, v_avg_cost_base,
+            v_line.batch_code, v_line.expiry_date, 'INVOICE', p_invoice_id, p_user_id
+        );
+
+        -- تحديث الرصيد الحالي
+        UPDATE stock_balances
+        SET qty_base   = qty_base - v_qty_base,
+            updated_at = NOW()
+        WHERE branch_id = v_inv.branch_id AND item_id = v_line.item_id;
+    END LOOP;
+
+    -- 4) حساب المبلغ الآجل وتحديث مديونية العميل إن وجد
+    SELECT COALESCE(SUM(amount), 0) INTO v_credit_amount
+    FROM invoice_payments
+    WHERE invoice_id = p_invoice_id AND payment_method = 'CREDIT';
+
+    IF v_credit_amount > 0 THEN
+        IF v_inv.party_id IS NULL THEN
+            RAISE EXCEPTION 'لا يمكن البيع بالآجل بدون تحديد عميل.';
+        END IF;
+
+        UPDATE parties
+        SET balance_cache = balance_cache + v_credit_amount
+        WHERE id = v_inv.party_id;
+    END IF;
+
+    -- 5) تحديث حالة الفاتورة إلى POSTED
+    UPDATE invoices
+    SET status = 'POSTED'
+    WHERE id = p_invoice_id;
+
+    -- 6) تسجيل العملية في سجل المراقبة
+    INSERT INTO audit_logs (branch_id, user_id, action_code, entity_type, entity_id, after_data)
+    VALUES (
+        v_inv.branch_id, p_user_id, 'INVOICE_POSTED', 'INVOICE', p_invoice_id::TEXT,
+        jsonb_build_object(
+            'invoice_number', v_inv.invoice_number,
+            'total_amount',   v_inv.total_amount,
+            'credit_amount',  v_credit_amount
+        )
+    );
+
+    RETURN jsonb_build_object(
+        'success',        TRUE,
+        'invoice_id',     p_invoice_id,
+        'invoice_number', v_inv.invoice_number,
+        'status',         'POSTED'
+    );
+END;
+$$;
+إذا أحببت، أرسل لك في الرسالة القادمة آخر شاشتين: شاشة طباعة الباركود والملصقات وشاشة الإعدادات والمزامنة والنسخ الاحتياطي.
+
+لو عاوز اعمل منصة واعرض فيها شغلى وتكون مجانية ؟
+
+أهلاً بك يا محمود! لكي تعرض شغلك (مثل نظام نقاط البيع POS، مشاريع Flutter و.NET، والتصاميم/الشاشات اللي عملناها) بشكل احترافي ومجاني، أفضل اختيار يعتمد على هل تريد موقع بورتفوليو خاص بك أم منصات جاهزة، وبما أنك تفضل الاستضافة الثابتة المجانية مع GitHub، فإليك الترشيحات الأنسب لك مباشرة:
+
+1. موقع بورتفوليو خاص بك (الأفضل لعرض الأنظمة والواجهات)
+Vercel + GitHub (الأنسب للتطبيقات والواجهات الحديثة):
+
+مثالي لو عملت صفحة عرض تفاعلية لنظام POS (مثلاً بـ Angular أو Flutter Web أو HTML/CSS) مع ربط مباشر بمستودعك على GitHub، ويدعم نطاقاً فرعياً مجانياً وSSL تلقائياً.
+
+Firebase Hosting + GitHub:
+
+خيار ممتاز أيضاً لو قررت نشر نسخة تجريبية أو معرض صور للنظام بنفس أدواتك المعتادة، مع سهولة التحديث السريع.
+
+GitHub Pages:
+
+أبسط وأسرع حل مجاني لعرض صفحة تعريفية ثابتة (Landing Page) + صور الشاشات + رابط تحميل نسخة تجريبية أو فيديو قصير.
+
+2. منصات جاهزة مجانية (لو تريد وصولاً سريعاً بدون برمجة واجهة)
+GitHub (كمعرض تقني للمشاريع): ضع في README.md صور الشاشات، مخطط الـ ERD، ومقتطفات SQL/PL-pgSQL، واجعل كل نظام في Repo مستقل.
+
+Behance / Dribbble (الأقوى لعرض واجهات UI/UX): ممتاز لرفع صور الشاشات الداكنة لنظام POS كـ Case Study يشرح المشكلة والحل والصلاحيات.
+
+Notion (صفحة عرض منظمة كـ Docs): سريع جداً لعمل صفحة عربية مرتبة تجمع: نبذة عن النظام، الصور، جدول الصلاحيات، ورابط تواصل مباشر.
+
+YouTube (عروض فيديو قصيرة): ارفع فيديو 60–90 ثانية يشرح تدفق البيع، الوردية، والمزامنة، ثم ضمّنه داخل موقعك أو GitHub.
+
+3. هيكل مقترح لصفحة عرض نظام POS (لتحويل الزوار لعملاء)
+عنوان واضح + جملة قيمة: نظام نقاط بيع ومخزون عام (سوبر ماركت ومحلات) بصلاحيات دقيقة ودعم تعدد الفروع.
+
+معرض الشاشات (Gallery): البيع السريع، الدخول بالـ PIN، المشتريات، الجرد والتحويل، العملاء والموردون، إغلاق الوردية.
+
+العمق التقني: إشارة مختصرة إلى ERD، دفتر حركة المخزون (stock_ledger)، وحفظ تكلفة البيع (unit_cost_snapshot) لإظهار أن النظام محاسبي وليس مجرد واجهة.
+
+نسخة تجريبية أو فيديو + زر تواصل مباشر: واتساب أو نموذج استفسار لطلب تخصيص حسب النشاط.
+
+4. تنبيه مهم قبل النشر المجاني
+لا ترفع أسراراً أو بيانات حقيقية: احذف أي مفاتيح API، بيانات اتصال قاعدة البيانات، أو أرقام/أسماء عملاء حقيقيين من المستودعات والصور.
+
+اجعل الصور خفيفة ومرتبة: ادمج الشاشات في بطاقات متناسقة وأضف وصفاً قصيراً أسفل كل صورة يشرح الوظيفة.
+
+هل تحب نجهز لك كود صفحة بورتفوليو عربية جاهزة للنشر على Vercel أو GitHub Pages تعرض مشاريعك وصور نظام POS؟
+
+نعم
+
+إليك صفحة بورتفوليو عربية متكاملة وجاهزة للنشر المجاني على Vercel أو GitHub Pages (ملف index.html واحد بدون مكتبات خارجية ثقيلة)، مصممة بنفس الهوية الداكنة لنظام نقاط البيع POS System مع أقسام لعرض المشاريع، معرض الشاشات، العمق التقني (PostgreSQL / ERD / RBAC)، وزر تواصل مباشر عبر واتساب.
+
+كود الصفحة (index.html)
+HTML
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>محمود | مطور أنظمة POS ومخزون وتطبيقات</title>
+  <style>
+    :root {
+      --bg: #071117;
+      --surface: #0d1d26;
+      --surface-2: #122733;
+      --border: #1e3b4b;
+      --text: #e8f1f5;
+      --muted: #9bb3bf;
+      --accent: #10b981;
+      --accent-2: #0ea5e9;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      background: radial-gradient(circle at top right, #0f2c38, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(7, 17, 23, 0.85);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 0;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand { font-weight: 700; font-size: 1.15rem; color: #fff; }
+    .nav-links { display: flex; gap: 18px; flex-wrap: wrap; }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+    }
+    .nav-links a:hover { color: var(--accent); }
+
+    .hero {
+      padding: 64px 0 40px;
+      display: grid;
+      grid-template-columns: 1.3fr 0.9fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(16, 185, 129, 0.14);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      margin-bottom: 14px;
+    }
+
+    h1 { font-size: clamp(1.8rem, 3.6vw, 2.7rem); line-height: 1.25; margin-bottom: 14px; }
+    .hero p { color: var(--muted); font-size: 1.05rem; margin-bottom: 24px; }
+
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      border: 1px solid transparent;
+    }
+    .btn-primary { background: var(--accent); color: #052016; }
+    .btn-ghost { border-color: var(--border); color: var(--text); background: var(--surface); }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+    .stat-num { font-size: 1.6rem; font-weight: 700; color: #34d399; }
+    .stat-label { color: var(--muted); font-size: 0.9rem; }
+
+    section { padding: 44px 0; }
+    h2 { font-size: 1.55rem; margin-bottom: 18px; }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+    }
+
+    .project-title { font-size: 1.12rem; margin-bottom: 8px; }
+    .project-desc { color: var(--muted); font-size: 0.95rem; margin-bottom: 14px; }
+    .tags { display: flex; gap: 8px; flex-wrap: wrap; }
+    .tag {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: #cbd5e1;
+      padding: 3px 10px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+      background: #050b0f;
+    }
+    .gallery-caption { font-weight: 600; margin-bottom: 4px; }
+    .gallery-note { color: var(--muted); font-size: 0.88rem; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0;
+      margin-top: 32px;
+      color: var(--muted);
+      font-size: 0.92rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    @media (max-width: 860px) {
+      .hero { grid-template-columns: 1fr; padding-top: 36px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">محمود | أنظمة POS والمخزون</div>
+      <nav class="nav-links">
+        <a href="#projects">المشاريع</a>
+        <a href="#screens">شاشات النظام</a>
+        <a href="#architecture">المعمارية</a>
+        <a href="#contact">تواصل</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <span class="badge">متاح لتطوير الأنظمة والتطبيقات</span>
+        <h1>أبني أنظمة نقاط بيع ومخزون محاسبية وتطبيقات عملية</h1>
+        <p>
+          تصميم وتنفيذ أنظمة POS متعددة الفروع للأنشطة العامة والسوبر ماركت، مع صلاحيات دقيقة،
+          دفتر حركة مخزون، وحفظ تكلفة البيع، إلى جانب تطبيقات سطح المكتب والموبايل.
+        </p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#screens">استعراض شاشات POS</a>
+          <a class="btn btn-ghost" href="https://wa.me/201000000000" target="_blank" rel="noopener">تواصل عبر واتساب</a>
+        </div>
+      </div>
+      <div class="card stats">
+        <div>
+          <div class="stat-num">POS + ERP</div>
+          <div class="stat-label">إدارة فروع، ورديات، ومرتجعات</div>
+        </div>
+        <div>
+          <div class="stat-num">PostgreSQL</div>
+          <div class="stat-label">قيود محاسبية وتكلفة لحظية</div>
+        </div>
+        <div>
+          <div class="stat-num">Flutter / .NET</div>
+          <div class="stat-label">سطح مكتب وأندرويد وويب</div>
+        </div>
+        <div>
+          <div class="stat-num">RBAC + PIN</div>
+          <div class="stat-label">صلاحيات تفصيلية وسجل مراقبة</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2>أبرز المشاريع والأنظمة</h2>
+      <div class="grid-3">
+        <article class="card">
+          <h3 class="project-title">نظام POS عام للسوبر ماركت والمحلات</h3>
+          <p class="project-desc">
+            دعم الباركود والميزان، الوحدات المتعددة، الفواتير المعلقة، الدفع المتعدد، وإغلاق الوردية مع مطابقة الفارق.
+          </p>
+          <div class="tags">
+            <span class="tag">PostgreSQL</span>
+            <span class="tag">PL/pgSQL</span>
+            <span class="tag">RBAC</span>
+          </div>
+        </article>
+        <article class="card">
+          <h3 class="project-title">saidalytek — إدارة صيدليات متعددة الفروع</h3>
+          <p class="project-desc">
+            توزيع ونسخ سطح مكتب وأندرويد مع متابعة المخزون والفروع وقاعدة بيانات علائقية.
+          </p>
+          <div class="tags">
+            <span class="tag">Flutter</span>
+            <span class="tag">PostgreSQL</span>
+            <span class="tag">Multi-Branch</span>
+          </div>
+        </article>
+        <article class="card">
+          <h3 class="project-title">Medclinic &amp; MyRadioWpf</h3>
+          <p class="project-desc">
+            أنظمة إدارة عيادات ونسخ احتياطي لـ SQL Server، وتطبيقات سطح مكتب بـ C# وWPF و.NET.
+          </p>
+          <div class="tags">
+            <span class="tag">C#</span>
+            <span class="tag">.NET / WPF</span>
+            <span class="tag">SQL Server</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="screens">
+      <h2>معرض شاشات نظام POS</h2>
+      <div class="grid-3">
+        <div class="card gallery-item">
+          <img src="./assets/pos-main.jpg" alt="شاشة البيع السريع" />
+          <div class="gallery-caption">نقطة البيع السريع (POS)</div>
+          <div class="gallery-note">بحث فوري، أصناف موزونة، تعليق فواتير، ودفع متعدد.</div>
+        </div>
+        <div class="card gallery-item">
+          <img src="./assets/purchases.jpg" alt="شاشة المشتريات والتوريد" />
+          <div class="gallery-caption">المشتريات وفواتير التوريد</div>
+          <div class="gallery-note">معامل تحويل الوحدات، الصلاحية والتشغيلة، والسداد الجزئي.</div>
+        </div>
+        <div class="card gallery-item">
+          <img src="./assets/stock-transfers.jpg" alt="شاشة الجرد والتحويل بين الفروع" />
+          <div class="gallery-caption">الجرد والتحويل بين الفروع</div>
+          <div class="gallery-note">مقارنة الرصيد الدفتري بالفعلي وتتبع حالات التحويل.</div>
+        </div>
+        <div class="card gallery-item">
+          <img src="./assets/parties-ledger.jpg" alt="شاشة العملاء والموردين" />
+          <div class="gallery-caption">العملاء والموردون وكشف الحساب</div>
+          <div class="gallery-note">حد ائتماني، سندات قبض وصرف، وكشف حساب تفصيلي.</div>
+        </div>
+        <div class="card gallery-item">
+          <img src="./assets/shift-closing.jpg" alt="شاشة الخزينة وإغلاق الوردية" />
+          <div class="gallery-caption">الخزينة وإغلاق الوردية</div>
+          <div class="gallery-note">عدّ الفئات النقدية وحساب العجز أو الزيادة تلقائياً.</div>
+        </div>
+        <div class="card gallery-item">
+          <img src="./assets/overview-pack.jpg" alt="الدخول بالـ PIN ولوحة التحكم" />
+          <div class="gallery-caption">الدخول بالـ PIN والصلاحيات</div>
+          <div class="gallery-note">تبديل سريع للكاشير وصلاحيات على مستوى الإجراء.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="architecture">
+      <h2>العمق المحاسبي والتقني</h2>
+      <div class="grid-3">
+        <div class="card">
+          <h3 class="project-title">دفتر حركة المخزون (Stock Ledger)</h3>
+          <p class="project-desc">كل حركة دخول أو خروج تُسجّل كقيد غير قابل للتعديل مع تحديث الرصيد عبر معاملة ذرية.</p>
+        </div>
+        <div class="card">
+          <h3 class="project-title">لقطة تكلفة البيع (Snapshot)</h3>
+          <p class="project-desc">حفظ تكلفة الوحدة وقت البيع يمنع تغيّر تقارير الأرباح السابقة عند تعديل أسعار الشراء.</p>
+        </div>
+        <div class="card">
+          <h3 class="project-title">صلاحيات ومراقبة (RBAC + Audit)</h3>
+          <p class="project-desc">تحكم في الخصم وتعديل السعر والمرتجعات مع تسجيل الفاعل والفرع والوقت.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <div class="container" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;width:100%;">
+      <span>© 2026 محمود — معرض الأعمال التقنية</span>
+      <span>GitHub • Vercel • Firebase Hosting</span>
+    </div>
+  </footer>
+</body>
+</html>
+خطوات النشر المجاني (5 دقائق)
+أنشئ مجلداً بالهيكل التالي:
+
+index.html
+
+assets/ وضع بداخله الصور الست (pos-main.jpg, purchases.jpg, stock-transfers.jpg, parties-ledger.jpg, shift-closing.jpg, overview-pack.jpg).
+
+ارفع المجلد إلى مستودع جديد على GitHub.
+
+اربط المستودع بـ Vercel (أو فعّل GitHub Pages من Settings > Pages) لتحصل على رابط مجاني فوري مع HTTPS.
+
+عدّل رقم الواتساب في زر التواصل داخل index.html قبل النشر.
+
+ارسل لى الخطوات النشر من الاول بالتريب
+
+إليك خطوات نشر صفحة البورتفوليو الخاصة بك مجاناً من الصفر بالترتيب باستخدام GitHub وVercel (أو GitHub Pages):
+
+المرحلة 1: تجهيز ملفات المشروع على جهازك
+أنشئ مجلداً جديداً على جهازك باسم pos-portfolio.
+
+أنشئ داخله ملفاً باسم index.html والصق فيه كود الصفحة السابق.
+
+عدّل رقم الواتساب داخل الملف في السطر:
+[https://wa.me/201000000000](https://wa.me/201000000000)
+ليصبح رقمك بصيغة دولية بدون علامة + (مثلاً 201012345678).
+
+أنشئ مجلداً فرعياً داخل pos-portfolio باسم assets.
+
+ضع صور الشاشات الست داخل مجلد assets بنفس الأسماء المكتوبة في الكود بالضبط:
+
+pos-main.jpg
+
+purchases.jpg
+
+stock-transfers.jpg
+
+parties-ledger.jpg
+
+shift-closing.jpg
+
+overview-pack.jpg
+
+تأكد من فتح index.html بالمتصفح محلياً للتأكد أن جميع الصور والتنسيقات تظهر بشكل سليم.
+
+المرحلة 2: رفع المشروع على GitHub
+افتح حسابك على موقع GitHub واضغط على New repository.
+
+اكتب اسم المستودع (مثلاً: pos-portfolio)، واختر Public، ثم اضغط Create repository.
+
+افتح موجه الأوامر (CMD أو Terminal) داخل مجلد pos-portfolio ونفّذ الأوامر التالية بالترتيب:
+
+Bash
+git init
+git add .
+git commit -m "Initial POS portfolio"
+git branch -M main
+git remote add origin https://github.com/اسم_المستخدم/pos-portfolio.git
+git push -u origin main
+استبدل اسم_المستخدم باسم حسابك على GitHub. (وإذا لم تكن تستخدم Git من موجه الأوامر، يمكنك رفع الملفات مباشرة من صفحة المستودع عبر Add file > Upload files).
+
+المرحلة 3: النشر المجاني (اختر طريقة واحدة)
+الطريقة الأولى: النشر عبر Vercel (الأسرع والأسهل للتحديث)
+افتح موقع Vercel وسجّل الدخول بحساب GitHub.
+
+اضغط على Add New > Project.
+
+اختر مستودع pos-portfolio واضغط Import.
+
+اترك الإعدادات كما هي (لا يحتاج لأي إعدادات بناء لأنه HTML ثابت)، ثم اضغط Deploy.
+
+خلال ثوانٍ سيعطيك رابطاً مجانياً جاهزاً بـ HTTPS، وأي تعديل ترفعه لاحقاً على GitHub سيُحدَّث تلقائياً.
+
+الطريقة الثانية: النشر عبر GitHub Pages
+داخل صفحة المستودع على GitHub، افتح Settings من القائمة العلوية.
+
+من القائمة الجانبية اختر Pages.
+
+تحت Build and deployment > Source اختر Deploy from a branch.
+
+اختر الفرع main والمجلد /(root) ثم اضغط Save.
+
+انتظر دقيقة أو دقيقتين ثم حدّث الصفحة، وسيظهر لك رابط موقعك المباشر أعلى الصفحة.
+
+المرحلة 4: ما بعد النشر
+افتح الرابط من الموبايل والكمبيوتر وتأكد أن الصور تحمل بسرعة وأن زر الواتساب يفتح المحادثة بشكل صحيح.
+
+لو أردت إضافة مشاريع جديدة لاحقاً، فقط عدّل index.html وارفع التعديل على GitHub وسيتحدث الموقع تلقائياً.
+
+عاوز شاشة مبدئية علشان نعرض فيها شغلى زى صور او افكار كدة يعنى
+
+، من إنشاء الذكاء الاصطناعي
+إليك الشاشة المبدئية (Landing / Showcase) بنفس الهوية الداكنة للنظام، مصممة لتكون واجهة أولى تعرض فيها شغلك وأفكارك للعملاء:
+
+شريط علوي: اسم المعرض، تبويبات التنقل، وزر سريع لطلب تخصيص نظام.
+
+قسم تعريفي (Hero): نبذة مركزة عن خبراتك في POS وPostgreSQL وFlutter و.NET، مع أزرار استعراض الأعمال والتواصل عبر واتساب.
+
+بطاقات القدرات: ملخص سريع (POS + ERP، PostgreSQL، Flutter / .NET، RBAC + Audit).
+
+معرض المشاريع والأفكار: فلاتر سريعة وبطاقات تعرض نظام POS العام، saidalytek، ولوحة التحكم والتحليلات مع إمكانية إضافة أي فكرة أو شاشة جديدة كبطاقة مستقلة.
+
+لو تحب نضمّن الصورة دي كواجهة أولى داخل ملف index.html أو نضيف قسم للأفكار قيد التنفيذ (Roadmap)، قولي وأنا أجهزهولك.
+
+نعم
+
+إليك النسخة المحدثة من ملف index.html بعد إضافة صورة الواجهة المبدئية في الأعلى كـ Preview داخل القسم التعريفي (Hero)، وإضافة قسم جديد لـ الأفكار قيد التنفيذ (Roadmap) مع حالات كل فكرة، حتى يكون المعرض جاهزاً لعرض شغلك الحالي وأفكارك القادمة معاً.
+
+HTML
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>محمود | مطور أنظمة POS ومخزون وتطبيقات</title>
+  <style>
+    :root {
+      --bg: #071117;
+      --surface: #0d1d26;
+      --surface-2: #122733;
+      --border: #1e3b4b;
+      --text: #e8f1f5;
+      --muted: #9bb3bf;
+      --accent: #10b981;
+      --accent-2: #0ea5e9;
+      --warn: #f59e0b;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      background: radial-gradient(circle at top right, #0f2c38, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(7, 17, 23, 0.85);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 0;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand { font-weight: 700; font-size: 1.15rem; color: #fff; }
+    .nav-links { display: flex; gap: 18px; flex-wrap: wrap; }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+    }
+    .nav-links a:hover { color: var(--accent); }
+
+    .hero {
+      padding: 56px 0 36px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(16, 185, 129, 0.14);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      margin-bottom: 14px;
+    }
+
+    h1 { font-size: clamp(1.8rem, 3.6vw, 2.6rem); line-height: 1.25; margin-bottom: 14px; }
+    .hero p { color: var(--muted); font-size: 1.03rem; margin-bottom: 24px; }
+
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      border: 1px solid transparent;
+    }
+    .btn-primary { background: var(--accent); color: #052016; }
+    .btn-ghost { border-color: var(--border); color: var(--text); background: var(--surface); }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+    }
+
+    .hero-showcase img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      display: block;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-top: 24px;
+    }
+    .stat-num { font-size: 1.35rem; font-weight: 700; color: #34d399; }
+    .stat-label { color: var(--muted); font-size: 0.88rem; }
+
+    section { padding: 40px 0; }
+    h2 { font-size: 1.5rem; margin-bottom: 18px; }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+    }
+
+    .project-title { font-size: 1.1rem; margin-bottom: 8px; }
+    .project-desc { color: var(--muted); font-size: 0.94rem; margin-bottom: 14px; }
+    .tags { display: flex; gap: 8px; flex-wrap: wrap; }
+    .tag {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: #cbd5e1;
+      padding: 3px 10px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+    }
+
+    .status {
+      display: inline-block;
+      font-size: 0.78rem;
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+    .status-wip {
+      background: rgba(245, 158, 11, 0.14);
+      color: #fcd34d;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+    }
+    .status-plan {
+      background: rgba(14, 165, 233, 0.14);
+      color: #7dd3fc;
+      border: 1px solid rgba(14, 165, 233, 0.35);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+      background: #050b0f;
+    }
+    .gallery-caption { font-weight: 600; margin-bottom: 4px; }
+    .gallery-note { color: var(--muted); font-size: 0.88rem; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0;
+      margin-top: 32px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; padding-top: 36px; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">محمود | أنظمة POS والمخزون</div>
+      <nav class="nav-links">
+        <a href="#projects">المشاريع</a>
+        <a href="#screens">شاشات النظام</a>
+        <a href="#roadmap">الأفكار والـ Roadmap</a>
+        <a href="#architecture">المعمارية</a>
+        <a href="#contact">تواصل</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <span class="badge">متاح لتطوير الأنظمة والتطبيقات</span>
+        <h1>أبني أنظمة نقاط بيع ومخزون محاسبية وتطبيقات عملية</h1>
+        <p>
+          تصميم وتنفيذ أنظمة POS متعددة الفروع للأنشطة العامة والسوبر ماركت، مع صلاحيات دقيقة،
+          دفتر حركة مخزون، وحفظ تكلفة البيع، إلى جانب تطبيقات سطح المكتب والموبايل.
+        </p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#screens">استعراض شاشات POS</a>
+          <a class="btn btn-ghost" href="https://wa.me/201000000000" target="_blank" rel="noopener">تواصل عبر واتساب</a>
+        </div>
+      </div>
+      <div class="card hero-showcase">
+        <img src="./assets/landing-showcase.jpg" alt="الواجهة المبدئية لمعرض أعمال وأفكار محمود" />
+      </div>
+    </section>
+
+    <div class="stats">
+      <div class="card">
+        <div class="stat-num">POS + ERP</div>
+        <div class="stat-label">إدارة فروع، ورديات، ومرتجعات</div>
+      </div>
+      <div class="card">
+        <div class="stat-num">PostgreSQL</div>
+        <div class="stat-label">قيود محاسبية وتكلفة لحظية</div>
+      </div>
+      <div class="card">
+        <div class="stat-num">Flutter / .NET</div>
+        <div class="stat-label">سطح مكتب وأندرويد وويب</div>
+      </div>
+      <div class="card">
+        <div class="stat-num">RBAC + PIN</div>
+        <div class="stat-label">صلاحيات تفصيلية وسجل مراقبة</div>
+      </div>
+    </div>
+
+    <section id="projects">
+      <h2>أبرز المشاريع والأنظمة</h2>
+      <div class="grid-3">
+        <article class="card">
+          <h3 class="project-title">نظام POS عام للسوبر ماركت والمحلات</h3>
+          <p class="project-desc">
+            دعم الباركود والميزان، الوحدات المتعددة، الفواتير المعلقة، الدفع المتعدد، وإغلاق الوردية مع مطابقة الفارق.
+          </p>
+          <div class="tags">
+            <span class="tag">PostgreSQL</span>
+            <span class="tag">PL/pgSQL</span>
+            <span class="tag">RBAC</span>
+          </div>
+        </article>
+        <article class="card">
+          <h3 class="project-title">saidalytek — إدارة صيدليات متعددة الفروع</h3>
+          <p class="project-desc">
+            توزيع ونسخ سطح مكتب وأندرويد مع متابعة المخزون والفروع وقاعدة بيانات علائقية.
+          </p>
+          <div class="tags">
+            <span class="tag">Flutter</span>
+            <span class="tag">PostgreSQL</span>
+            <span class="tag">Multi-Branch</span>
+          </div>
+        </article>
+        <article class="card">
+          <h3 class="project-title">Medclinic &amp; MyRadioWpf</h3>
+          <p class="project-desc">
+            أنظمة إدارة عيادات ونسخ احتياطي لـ SQL Server، وتطبيقات سطح مكتب بـ C# وWPF و.NET.
+          </p>
+          <div class="tags">
+            <span class="tag">C#</span>
+            <span class="tag">.NET / WPF</span>
+            <span class="tag">SQL Server</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="screens">
+      <h2>معرض شاشات نظام POS</h2>
+      <div class="grid-3">
+        <div class="card gallery-item">
+          <img src="./assets/pos-main.jpg" alt="شاشة البيع السريع" />
+          <div class="gallery-caption">نقطة البيع السريع (POS)</div>
+          <div class="gallery-note">بحث فوري، أصناف موزونة، تعليق فواتير، ودفع متعدد.</div>
+        </div>
+        <div class="card gallery-item">
+          <img src="./assets/purchases.jpg" alt="شاشة المشتريات والتوريد" />
+          <div class="gallery-caption">المشتريات وفواتير التوريد</div>
+          <div class="gallery-note">معامل تحويل الوحدات، الصلاحية والتشغيلة، والسداد الجزئي.</div>
+        </div>
+        <div class="card gallery-item">
+          <img src="./assets/stock-transfers.jpg" alt="شاشة الجرد والتحويل بين الفروع" />
+          <div class="gallery-caption">الجرد والتحويل بين الفروع</div>
+          <div class="gallery-note">مقارنة الرصيد الدفتري بالفعلي وتتبع حالات التحويل.</div>
+        </div>
+        <div class="card gallery-item">
+          <img src="./assets/parties-ledger.jpg" alt="شاشة العملاء والموردين" />
+          <div class="gallery-caption">العملاء والموردون وكشف الحساب</div>
+          <div class="gallery-note">حد ائتماني، سندات قبض وصرف، وكشف حساب تفصيلي.</div>
+        </div>
+        <div class="card gallery-item">
+          <img src="./assets/shift-closing.jpg" alt="شاشة الخزينة وإغلاق الوردية" />
+          <div class="gallery-caption">الخزينة وإغلاق الوردية</div>
+          <div class="gallery-note">عدّ الفئات النقدية وحساب العجز أو الزيادة تلقائياً.</div>
+        </div>
+        <div class="card gallery-item">
+          <img src="./assets/overview-pack.jpg" alt="الدخول بالـ PIN ولوحة التحكم" />
+          <div class="gallery-caption">الدخول بالـ PIN والصلاحيات</div>
+          <div class="gallery-note">تبديل سريع للكاشير وصلاحيات على مستوى الإجراء.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="roadmap">
+      <h2>أفكار ومميزات قيد التنفيذ (Roadmap)</h2>
+      <div class="grid-3">
+        <article class="card">
+          <span class="status status-wip">قيد التنفيذ</span>
+          <h3 class="project-title">العمل Offline مع طابور مزامنة</h3>
+          <p class="project-desc">
+            تسجيل الفواتير محلياً عند انقطاع الإنترنت ومزامنتها تلقائياً مع قاعدة البيانات المركزية عند عودة الاتصال.
+          </p>
+        </article>
+        <article class="card">
+          <span class="status status-plan">مخطط له</span>
+          <h3 class="project-title">مصمم ملصقات الباركود والميزان</h3>
+          <p class="project-desc">
+            واجهة لطباعة باركود حراري بمقاسات متعددة مع دعم باركود الميزان الإلكتروني (EAN-13).
+          </p>
+        </article>
+        <article class="card">
+          <span class="status status-plan">مخطط له</span>
+          <h3 class="project-title">إيصالات واتساب وتقارير PDF عربية</h3>
+          <p class="project-desc">
+            إرسال الفاتورة للعميل مباشرة عبر واتساب مع تفقيط المبالغ بالجنيه المصري وإصدار تقارير ورديات تلقائية.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section id="architecture">
+      <h2>العمق المحاسبي والتقني</h2>
+      <div class="grid-3">
+        <div class="card">
+          <h3 class="project-title">دفتر حركة المخزون (Stock Ledger)</h3>
+          <p class="project-desc">كل حركة دخول أو خروج تُسجّل كقيد غير قابل للتعديل مع تحديث الرصيد عبر معاملة ذرية.</p>
+        </div>
+        <div class="card">
+          <h3 class="project-title">لقطة تكلفة البيع (Snapshot)</h3>
+          <p class="project-desc">حفظ تكلفة الوحدة وقت البيع يمنع تغيّر تقارير الأرباح السابقة عند تعديل أسعار الشراء.</p>
+        </div>
+        <div class="card">
+          <h3 class="project-title">صلاحيات ومراقبة (RBAC + Audit)</h3>
+          <p class="project-desc">تحكم في الخصم وتعديل السعر والمرتجعات مع تسجيل الفاعل والفرع والوقت.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <div class="container" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;width:100%;">
+      <span>© 2026 محمود — معرض الأعمال التقنية</span>
+      <span>GitHub • Vercel • Firebase Hosting</span>
+    </div>
+  </footer>
+</body>
+</html>
+إضافة مطلوبة في مجلد assets: احفظ صورة الشاشة المبدئية داخل المجلد باسم landing-showcase.jpg ليظهر عرضها في أعلى الصفحة تلقائياً.
+
+وبعدين التالى
+
+الخطوة التالية تعتمد على ما تريد إنهاءه أولاً، وإليك المسار المرتب من حيث توقفنا:
+
+1. إنهاء نشر معرض الأعمال (البورتفوليو)
+احفظ ملف index.html الأخير داخل مجلد pos-portfolio.
+
+تأكد من وجود جميع الصور داخل مجلد assets/ (بما فيها landing-showcase.jpg).
+
+ارفع التعديلات على مستودع GitHub (أو عبر Upload files)، ثم انشر عبر Vercel أو GitHub Pages لتحصل على الرابط المباشر.
+
+2. استكمال آخر شاشتين للنظام
+شاشة طباعة الباركود والملصقات (مقاسات حرارية، باركود الميزان، السعر والعملة).
+
+شاشة الإعدادات والمزامنة والنسخ الاحتياطي (Offline Queue، إعدادات الفاتورة الحرارية 80mm/58mm، سجل المراقبة Audit Log).
+
+3. استكمال ملفات المشروع البرمجية
+تجهيز ملف README.md احترافي لمستودع GitHub يشرح النظام ومخطط الـ ERD.
+
+كتابة دوال PL/pgSQL المكملة (فاتورة المشتريات مع تحديث المتوسط المرجح avg_cost_base، ودالة المرتجع).
+
+أخبرني أي خطوة نبدأ بها الآن؟ (توليد آخر شاشتين، أم كتابة README.md، أم دوال المشتريات والمرتجعات؟)
+
+اشرح من اول الخطوة رقم 3
+
+أهلاً بك يا محمود! هنبدأ من الخطوة رقم 3 (استكمال ملفات المشروع البرمجية) بالتفصيل العملي: أولاً نجهّز ملف README.md للمستودع، وثانياً نكتب دوال PL/pgSQL المكملة لفواتير المشتريات (بحساب المتوسط المرجح avg_cost_base) والمرتجعات (بيع وشراء) المتوافقة مع مخطط الجداول ودالة fn_post_sale_invoice السابقة.
+
+أ. ملف README.md لمستودع GitHub
+ضع هذا الملف في جذر المستودع ليشرح المشروع، المخطط، الصلاحيات، وحالة التطوير بشكل واضح لأي عميل أو مطور:
+
+Markdown
+# نظام نقاط البيع والمخزون العام (POS & Inventory System)
+
+منظومة متكاملة لنقاط البيع وإدارة المخزون متعددة الفروع للأنشطة العامة (سوبر ماركت، محلات عامة، وفروع متعددة)، مبنية على قاعدة بيانات **PostgreSQL** مع صلاحيات تفصيلية (RBAC + PIN)، دفتر حركة مخزون (`stock_ledger`)، وحفظ لقطة التكلفة وقت البيع (`unit_cost_snapshot`).
+
+## أبرز المميزات
+- **الدخول والصلاحيات:** تسجيل دخول قياسي + تبديل سريع للكاشير بـ PIN + صلاحيات على مستوى الإجراء + `audit_logs`.
+- **نقطة البيع (POS):** بحث فوري، باركود عادي وميزان، وحدات متعددة بمعامل تحويل، تعليق/استرجاع فواتير، ودفع متعدد.
+- **المخزون والمشتريات:** فواتير توريد بالدفعات/الصلاحية، حساب المتوسط المرجح (`Weighted Average`)، جرد دوري/مستمر، وتحويل بين الفروع.
+- **الخزينة والورديات:** فتح وإغلاق وردية مع عدّ الفئات النقدية وحساب العجز/الزيادة، وسندات قبض وصرف للعملاء والموردين.
+- **العمق المحاسبي:** منع خصم المخزون بالسالب افتراضياً، وربط المرتجعات بالفواتير الأصلية.
+
+## مخطط قاعدة البيانات (ERD)
+```text
+branches (1) ────< users (N) >──── (M) roles (M) >────< permissions
+   │                 │
+   │                 ├──< shifts (N) ────< cash_movements (N)
+   │                 └──< audit_logs (N)
+   │
+   ├──< stock_balances (N) >──── (1) items (1) ────< item_units (N) ────< item_barcodes (N)
+   │                                  │
+   ├──< invoices (N) ─────────────────┼────< invoice_items (N)
+   │        │                         │
+   │        └──< invoice_payments (N) └──< stock_ledger (N)
+   │
+   └──< parties (customers / suppliers) >────< invoices (N)
+هيكل الملفات المقترح
+sql/schema.sql — الجداول، القيود، الفهارس، والبيانات الأولية للأدوار والصلاحيات.
+
+sql/functions.sql — دوال الترحيل المحاسبي (fn_post_sale_invoice، المشتريات، والمرتجعات).
+
+index.html — صفحة البورتفوليو التعريفية.
+
+assets/ — صور الشاشات والواجهة المبدئية.
+
+ملاحظات التوافق والنشر
+يستخدم السكريبت gen_random_uuid() (PostgreSQL 13+؛ لنسخ أقدم مثل 10.x استخدم uuid_generate_v4()).
+
+لا ترفع أي مفاتيح اتصال أو بيانات عملاء حقيقية إلى المستودع العام.
+
+
+---
+
+## ب. دوال PL/pgSQL المكملة للمشتريات والمرتجعات
+
+### 1. دالة ترحيل فاتورة المشتريات (`fn_post_purchase_invoice`)
+تُدخل الكمية بالوحدة الأساسية، وتحدّث **المتوسط المرجح (`avg_cost_base`)** بناءً على الرصيد الحالي وتكلفة التوريد الجديدة، وتُحدّث مديونية المورد في حالة السداد الجزئي أو الآجل، وتُوثّق العملية في `stock_ledger` و`audit_logs`.
+
+```sql
+CREATE OR REPLACE FUNCTION fn_post_purchase_invoice(
+    p_invoice_id UUID,
+    p_user_id    UUID
+)
+RETURNS JSONB
+LANGUAGE plpgsql
+AS $$
+DECLARE
+    v_inv              RECORD;
+    v_line             RECORD;
+    v_qty_base         NUMERIC(14,4);
+    v_unit_cost_base   NUMERIC(14,4);
+    v_current_qty      NUMERIC(14,4);
+    v_current_avg_cost NUMERIC(14,4);
+    v_new_qty          NUMERIC(14,4);
+    v_new_avg_cost     NUMERIC(14,4);
+    v_credit_amount    NUMERIC(14,2) := 0;
+    v_line_net_cost    NUMERIC(14,4);
+BEGIN
+    SELECT * INTO v_inv
+    FROM invoices
+    WHERE id = p_invoice_id
+    FOR UPDATE;
+
+    IF NOT FOUND THEN
+        RAISE EXCEPTION 'فاتورة الشراء غير موجودة: %', p_invoice_id;
+    END IF;
+
+    IF v_inv.invoice_type <> 'PURCHASE' THEN
+        RAISE EXCEPTION 'نوع الفاتورة غير مدعوم في هذه الدالة: %', v_inv.invoice_type;
+    END IF;
+
+    IF v_inv.status NOT IN ('DRAFT', 'HOLD') THEN
+        RAISE EXCEPTION 'لا يمكن ترحيل فاتورة في الحالة الحالية: %', v_inv.status;
+    END IF;
+
+    IF v_inv.party_id IS NULL THEN
+        RAISE EXCEPTION 'يجب تحديد المورد في فاتورة الشراء.';
+    END IF;
+
+    FOR v_line IN
+        SELECT ii.*, iu.conversion_factor
+        FROM invoice_items ii
+        JOIN item_units iu ON iu.id = ii.item_unit_id
+        WHERE ii.invoice_id = p_invoice_id
+    LOOP
+        v_qty_base := v_line.quantity * v_line.conversion_factor;
+
+        -- صافي تكلفة السطر بعد الخصم (بدون الضريبة إذا كانت الضريبة قابلة للاسترداد)
+        v_line_net_cost  := GREATEST((v_line.quantity * v_line.unit_price) - v_line.discount_amount, 0);
+        v_unit_cost_base := CASE WHEN v_qty_base > 0 THEN v_line_net_cost / v_qty_base ELSE 0 END;
+
+        INSERT INTO stock_balances (branch_id, item_id, qty_base, avg_cost_base)
+        VALUES (v_inv.branch_id, v_line.item_id, 0, 0)
+        ON CONFLICT (branch_id, item_id) DO NOTHING;
+
+        SELECT qty_base, avg_cost_base
+        INTO v_current_qty, v_current_avg_cost
+        FROM stock_balances
+        WHERE branch_id = v_inv.branch_id AND item_id = v_line.item_id
+        FOR UPDATE;
+
+        v_new_qty := v_current_qty + v_qty_base;
+
+        IF v_new_qty > 0 THEN
+            v_new_avg_cost := (
+                (GREATEST(v_current_qty, 0) * v_current_avg_cost) + (v_qty_base * v_unit_cost_base)
+            ) / v_new_qty;
+        ELSE
+            v_new_avg_cost := v_unit_cost_base;
+        END IF;
+
+        UPDATE invoice_items
+        SET unit_cost_snapshot = v_unit_cost_base * v_line.conversion_factor
+        WHERE id = v_line.id;
+
+        INSERT INTO stock_ledger (
+            branch_id, item_id, delta_qty_base, unit_cost_base,
+            batch_code, expiry_date, ref_type, ref_id, created_by
+        ) VALUES (
+            v_inv.branch_id, v_line.item_id, v_qty_base, v_unit_cost_base,
+            v_line.batch_code, v_line.expiry_date, 'PURCHASE', p_invoice_id, p_user_id
+        );
+
+        UPDATE stock_balances
+        SET qty_base      = v_new_qty,
+            avg_cost_base = v_new_avg_cost,
+            updated_at    = NOW()
+        WHERE branch_id = v_inv.branch_id AND item_id = v_line.item_id;
+    END LOOP;
+
+    -- في parties: الرصيد السالب يعني لنا عليه، والموجب يعني عليه لنا (دائن للمورد)
+    SELECT COALESCE(SUM(amount), 0) INTO v_credit_amount
+    FROM invoice_payments
+    WHERE invoice_id = p_invoice_id AND payment_method = 'CREDIT';
+
+    IF v_credit_amount > 0 THEN
+        UPDATE parties
+        SET balance_cache = balance_cache + v_credit_amount
+        WHERE id = v_inv.party_id;
+    END IF;
+
+    UPDATE invoices
+    SET status = 'POSTED'
+    WHERE id = p_invoice_id;
+
+    INSERT INTO audit_logs (branch_id, user_id, action_code, entity_type, entity_id, after_data)
+    VALUES (
+        v_inv.branch_id, p_user_id, 'PURCHASE_POSTED', 'INVOICE', p_invoice_id::TEXT,
+        jsonb_build_object(
+            'invoice_number', v_inv.invoice_number,
+            'total_amount',   v_inv.total_amount,
+            'credit_amount',  v_credit_amount
+        )
+    );
+
+    RETURN jsonb_build_object(
+        'success',        TRUE,
+        'invoice_id',     p_invoice_id,
+        'invoice_number', v_inv.invoice_number,
+        'status',         'POSTED'
+    );
+END;
+$$;
+2. دالة ترحيل المرتجعات (fn_post_return_invoice)
+تتعامل مع SALE_RETURN (تعيد المخزون للفرع وتستخدم unit_cost_snapshot من الفاتورة الأصلية إن وُجدت) وPURCHASE_RETURN (تخصم من المخزون مع احترام allow_negative_stock وتسجّل حركة PURCHASE_RETURN في stock_ledger).
+
+SQL
+CREATE OR REPLACE FUNCTION fn_post_return_invoice(
+    p_invoice_id UUID,
+    p_user_id    UUID
+)
+RETURNS JSONB
+LANGUAGE plpgsql
+AS $$
+DECLARE
+    v_inv           RECORD;
+    v_shift_status  VARCHAR(15);
+    v_line          RECORD;
+    v_qty_base      NUMERIC(14,4);
+    v_delta_qty     NUMERIC(14,4);
+    v_current_qty   NUMERIC(14,4);
+    v_avg_cost_base NUMERIC(14,4);
+    v_cost_for_log  NUMERIC(14,4);
+    v_credit_amount NUMERIC(14,2) := 0;
+BEGIN
+    SELECT * INTO v_inv
+    FROM invoices
+    WHERE id = p_invoice_id
+    FOR UPDATE;
+
+    IF NOT FOUND THEN
+        RAISE EXCEPTION 'فاتورة المرتجع غير موجودة: %', p_invoice_id;
+    END IF;
+
+    IF v_inv.invoice_type NOT IN ('SALE_RETURN', 'PURCHASE_RETURN') THEN
+        RAISE EXCEPTION 'نوع المرتجع غير مدعوم: %', v_inv.invoice_type;
+    END IF;
+
+    IF v_inv.status NOT IN ('DRAFT', 'HOLD') THEN
+        RAISE EXCEPTION 'لا يمكن ترحيل مرتجع في الحالة الحالية: %', v_inv.status;
+    END IF;
+
+    IF v_inv.invoice_type = 'SALE_RETURN' AND v_inv.shift_id IS NOT NULL THEN
+        SELECT status INTO v_shift_status
+        FROM shifts
+        WHERE id = v_inv.shift_id AND branch_id = v_inv.branch_id;
+
+        IF v_shift_status IS NULL OR v_shift_status <> 'OPEN' THEN
+            RAISE EXCEPTION 'الوردية المرتبطة بمرتجع البيع مغلقة.';
+        END IF;
+    END IF;
+
+    FOR v_line IN
+        SELECT ii.*, iu.conversion_factor, i.allow_negative_stock, i.name AS item_name
+        FROM invoice_items ii
+        JOIN item_units iu ON iu.id = ii.item_unit_id
+        JOIN items i ON i.id = ii.item_id
+        WHERE ii.invoice_id = p_invoice_id
+    LOOP
+        v_qty_base := v_line.quantity * v_line.conversion_factor;
+
+        INSERT INTO stock_balances (branch_id, item_id, qty_base, avg_cost_base)
+        VALUES (v_inv.branch_id, v_line.item_id, 0, 0)
+        ON CONFLICT (branch_id, item_id) DO NOTHING;
+
+        SELECT qty_base, avg_cost_base
+        INTO v_current_qty, v_avg_cost_base
+        FROM stock_balances
+        WHERE branch_id = v_inv.branch_id AND item_id = v_line.item_id
+        FOR UPDATE;
+
+        IF v_inv.invoice_type = 'SALE_RETURN' THEN
+            v_delta_qty    := v_qty_base; -- دخول للمخزون
+            v_cost_for_log := COALESCE(NULLIF(v_line.unit_cost_snapshot, 0) / NULLIF(v_line.conversion_factor, 0), v_avg_cost_base);
+        ELSE
+            v_delta_qty    := -v_qty_base; -- خروج للمورد
+            v_cost_for_log := v_avg_cost_base;
+
+            IF NOT v_line.allow_negative_stock AND (v_current_qty + v_delta_qty) < 0 THEN
+                RAISE EXCEPTION 'الرصيد غير كافٍ لمرتجع الشراء للصنف "%" (المتاح: %، المطلوب: %)',
+                    v_line.item_name, v_current_qty, v_qty_base;
+            END IF;
+        END IF;
+
+        INSERT INTO stock_ledger (
+            branch_id, item_id, delta_qty_base, unit_cost_base,
+            batch_code, expiry_date, ref_type, ref_id, created_by
+        ) VALUES (
+            v_inv.branch_id, v_line.item_id, v_delta_qty, v_cost_for_log,
+            v_line.batch_code, v_line.expiry_date, v_inv.invoice_type, p_invoice_id, p_user_id
+        );
+
+        UPDATE stock_balances
+        SET qty_base   = qty_base + v_delta_qty,
+            updated_at = NOW()
+        WHERE branch_id = v_inv.branch_id AND item_id = v_line.item_id;
+    END LOOP;
+
+    SELECT COALESCE(SUM(amount), 0) INTO v_credit_amount
+    FROM invoice_payments
+    WHERE invoice_id = p_invoice_id AND payment_method = 'CREDIT';
+
+    IF v_credit_amount > 0 AND v_inv.party_id IS NOT NULL THEN
+        IF v_inv.invoice_type = 'SALE_RETURN' THEN
+            -- تخفيض مديونية العميل
+            UPDATE parties
+            SET balance_cache = balance_cache - v_credit_amount
+            WHERE id = v_inv.party_id;
+        ELSE
+            -- تخفيض مستحقات المورد
+            UPDATE parties
+            SET balance_cache = balance_cache - v_credit_amount
+            WHERE id = v_inv.party_id;
+        END IF;
+    END IF;
+
+    UPDATE invoices
+    SET status = 'POSTED'
+    WHERE id = p_invoice_id;
+
+    INSERT INTO audit_logs (branch_id, user_id, action_code, entity_type, entity_id, after_data)
+    VALUES (
+        v_inv.branch_id, p_user_id, v_inv.invoice_type || '_POSTED', 'INVOICE', p_invoice_id::TEXT,
+        jsonb_build_object(
+            'invoice_number',    v_inv.invoice_number,
+            'parent_invoice_id', v_inv.parent_invoice_id,
+            'total_amount',      v_inv.total_amount
+        )
+    );
+
+    RETURN jsonb_build_object(
+        'success',        TRUE,
+        'invoice_id',     p_invoice_id,
+        'invoice_number', v_inv.invoice_number,
+        'status',         'POSTED'
+    );
+END;
+$$;
+ملاحظة سريعة قبل التشغيل
+في fn_post_return_invoice يُفضّل في طبقة التطبيق التحقق من أن مجموع المرتجعات المرتبطة بـ parent_invoice_id لا يتجاوز كمية الفاتورة الأصلية (ويمكن تفعيل parent_invoice_id إلزامياً للمرتجعات حسب سياسة النشاط).
+
+إذا أردت ربط هذه الدوال بـ Flutter/Dart أو C# (.NET) أو Supabase RPC، أخبرني بالمنصة التي ستبدأ بها أولاً.
+
+لا انا عاوز صفحة ويب عادية مش دة كله زى منصة عادية مجانية
+
+آه، فهمت قصدك تماماً! أنت مش عاوز تكتب كود ولا ترفع GitHub ولا تدخل في تفاصيل قواعد بيانات في الصفحة، أنت عاوز منصة جاهزة ومجانية تعمل عليها صفحة ويب بسيطة في دقائق (زي صفحة تعريفية أو معرض أعمال) ترفع عليها صور شغلك وأفكارك وتشارك رابطها مع الناس.
+
+إليك أسهل 3 منصات مجانية تقدر تبدأ بأي واحدة فيهم فوراً من غير أي برمجة:
+
+1. Google Sites (الأسهل والأسرع)
+تفتح حسابك في جوجل وتدخل على sites.google.com.
+
+تختار قالباً جاهزاً أو صفحة فاضية.
+
+تسحب وتحط صور شغلك، وتكتب عنوان ووصف بسيط تحت كل صورة، وتحط رقم واتساب للتواصل.
+
+تضغط Publish ويعطيك رابط مجاني فوراً تقدر تشاركه مع أي حد.
+
+2. Canva (مواقع كانفا) (الأشيك في التصميم)
+تدخل على canva.com وتبحث في القوالب عن Portfolio Website أو معرض أعمال.
+
+تعدّل الكلام والصور الجاهزة بصور شاشات النظام اللي عندك.
+
+تضغط Publish Website وتختار النطاق المجاني بتاع كانفا، وتكون عندك صفحة ويب احترافية جداً بدون ما تلمس سطر كود.
+
+3. Notion (ممتاز لو عاوز ترتب شغلك كـ "أفكار ومشاريع")
+تنشئ صفحة جديدة على notion.so وتحط فيها عنوان، نبذة عنك، وصور الشاشات تحت بعض أو في شكل بطاقات.
+
+من زر Share فوق، تفعّل Publish to web ويعطيك رابط مباشر لصفحتك.
+
+نصيحتي السريعة: لو عاوز أسرع نتيجة ومضمونة وتفتح حلو على الموبايل، ابدأ بـ Google Sites، ولو يهمك الشكل البصري والجمال أكتر ابدأ بـ Canva.
+
+تحب أكتب لك النصوص الجاهزة (العنوان، النبذة، ووصف كل صورة) عشان تاخدها نسخ ولصق على طول؟
+
+مين فيهم مجانى بالكامل
+
+أقرب خيار مجاني بالكامل للنشر الأساسي هو Google Sites (بحساب Google الشخصي، ويشارك سعة التخزين المشتركة لحسابك)، بينما Canva وNotion لهما خطط مجانية فعلية لكن بقيود نشر أو حدود على الميزات المتقدمة.
+
+مقارنة سريعة للخطة المجانية فقط
+المنصة	هل النشر مجاني؟	أبرز قيد في المجاني	الأنسب لك
+Google Sites	نعم (مع حساب Google الشخصي)	يعتمد على سعة حسابك المشتركة، وخيارات التصميم والـ SEO محدودة	صفحة تعريفية سريعة وتعرض صور الشاشات بدون تكلفة
+Canva	نعم، بحدود	حد نشر (حتى 5 مواقع على نطاق my.canva.site و10 أقسام منشورة للصفحة)، وعلامة/تذييل Canva، والدومين المخصص يتطلب ترقية	عرض بصري جذاب لعدد محدود من الشاشات
+Notion	نعم، بخطة مجانية	بعض مزايا النشر المتقدمة أو التحكم قد تتطلب خطة مدفوعة (يُراجع في إعدادات المشاركة)	ترتيب أفكارك ومشاريعك كمستندات وصفحات مترابطة
+الخلاصة
+إذا هدفك صفر مصاريف لصفحة عرض بسيطة: ابدأ بـ Google Sites.
+
+إذا أردت ربط نطاق مخصص (Custom Domain) أو إزالة قيود النشر على المدى الطويل، فستحتاج غالباً لترقية أو لإعداد استضافة خارجية.
+
+هل تريد النصوص الجاهزة للنسخ واللصق في Google Sites؟
+
+نعم
+املى البيانات وقولى هنكتب اى
+
+ممتاز يا محمود، إنت فتحت Google Sites بالفعل. أنا لا أستطيع الكتابة داخل المتصفح مكانك، لكن جهزت لك النصوص الجاهزة نسخ ولصق بالترتيب حسب الخانات الظاهرة في الصورة:   
+image_b41c03.jpg
+
+1. الخانات العلوية في الصفحة
+اسم الموقع الإلكتروني (أعلى اليمين مكان "يرجى إدخال اسم الموقع الإلكتروني"):
+محمود | أنظمة POS والمخزون
+
+العنوان الرئيسي (مكان "عنوان صفحتك"):
+أنظمة نقاط بيع ومخزون ذكية
+
+2. قسم نبذة عنك (من قائمة إدراج > مربع نص)
+مطور أنظمة نقاط بيع (POS) وإدارة مخزون متعددة الفروع للأنشطة العامة والسوبر ماركت، مع صلاحيات دقيقة ودفتر حركة مخزون. أعمل على PostgreSQL وSupabase، وتطبيقات سطح المكتب والموبايل بـ Flutter و.NET.
+
+3. قسم المشاريع والأنظمة (استخدم وحدات المحتوى من اليسار)
+نظام POS عام للسوبر ماركت والمحلات: باركود وميزان، وحدات متعددة بمعامل تحويل، تعليق فواتير، دفع متعدد، وإغلاق وردية مع مطابقة الفارق.
+
+saidalytek — إدارة صيدليات: منظومة متعددة الفروع لمتابعة المخزون والتشغيلات مع نسخ سطح مكتب وأندرويد.
+
+Medclinic & MyRadioWpf: أنظمة إدارة عيادات ونسخ احتياطي لـ SQL Server، وتطبيقات سطح مكتب بـ C# وWPF و.NET.
+
+4. معرض شاشات النظام (من إدراج > صور أو Drive)
+ارفع صور الشاشات التي جهزناها واكتب تحت كل صورة سطر واحد فقط:
+
+البيع السريع (POS): بحث فوري، أصناف موزونة، وفواتير معلقة.
+
+المشتريات والتوريد: معامل التحويل، الصلاحية، والسداد الجزئي.
+
+الجرد والتحويل بين الفروع: مقارنة الرصيد الدفتري بالفعلي وتتبع التحويلات.
+
+العملاء والموردون: حد ائتماني، سندات قبض وصرف، وكشف حساب.
+
+الخزينة وإغلاق الوردية: عد الفئات النقدية وحساب العجز أو الزيادة.
+
+الدخول بالـ PIN والصلاحيات: تبديل سريع للكاشير وصلاحيات تفصيلية.
+
+5. أفكار قيد التنفيذ (Roadmap)
+العمل Offline مع طابور مزامنة تلقائي.
+
+مصمم ملصقات الباركود والميزان.
+
+إيصالات واتساب وتقارير PDF عربية بتفقيط الجنيه المصري.
+
+6. زر التواصل (من إدراج > زر)
+النص: تواصل عبر واتساب
+
+الرابط: ضع رابط واتساب الخاص بك بصيغة [https://wa.me/20XXXXXXXXXX](https://wa.me/20XXXXXXXXXX)
+
+بعد ما تخلص، اضغط نشر في أعلى اليسار واختار اسم الرابط المجاني.
+
+هل تريد نصاً مختصراً لوضعه في تذييل الصفحة أو وصف مختصر للنشر؟
+
+نعم
+عاوز الصفحة تكون دعاية لشركة برمجيات ذكية متطورة ابعتلى البيانات بالشكل دة واسم شركة محترف
+
+اختيار ممتاز يا محمود! تحويل الصفحة إلى واجهة دعائية لشركة برمجيات ذكية يعطي شغلك ثِقلاً تجارياً أكبر أمام أصحاب السوبر ماركت والمحلات والعيادات.
+
+اسم شركة مقترح: نُظمي الذكية (Nuzmi Smart Systems) — أو بديل مختصر: كودكسيا للأنظمة الذكية (Codexia Systems).
+
+إليك النصوص الجاهزة نسخ ولصق بنفس ترتيب خانات Google Sites اللي ظهرت في لقطتك:   
+image_b41c03.jpg
+
+1. الخانات العلوية في الصفحة
+اسم الموقع الإلكتروني (أعلى اليمين):
+نُظمي الذكية | Nuzmi Smart Systems
+
+العنوان الرئيسي (مكان "عنوان صفحتك"):
+حلول برمجية ذكية تُدير تجارتك بلا أخطاء
+
+2. قسم التعريف بالشركة (إدراج > مربع نص)
+نُظمي الذكية شركة متخصصة في هندسة أنظمة نقاط البيع (POS)، إدارة المخزون متعدد الفروع، والمنصات التشغيلية للأنشطة التجارية والخدمية. نجمع بين الدقة المحاسبية في قواعد البيانات (PostgreSQL / Supabase) وسرعة التطبيقات عبر سطح المكتب والموبايل والويب (Flutter / .NET / Angular).
+
+3. لماذا تختار نُظمي الذكية؟ (4 نقاط سريعة)
+حماية محاسبية حقيقية: دفتر حركة مخزون غير قابل للتلاعب وحفظ تكلفة البيع وقت العملية لثبات تقارير الأرباح.
+
+سرعة تشغيل على الكاشير: دعم الباركود والميزان، الوحدات المتعددة، الفواتير المعلقة، وتبديل الكاشير بالـ PIN.
+
+تحكم وصلاحيات دقيقة: صلاحيات على مستوى كل إجراء (خصم، مرتجع، تعديل سعر، إغلاق وردية) مع سجل مراقبة كامل.
+
+جاهزية للتوسع والعمل Offline: إدارة الفروع والتحويلات المخزنية مع طابور مزامنة يحفظ استمرارية البيع.
+
+4. منتجاتنا وأنظمتنا الجاهزة (وحدات المحتوى)
+Nuzmi POS — نظام نقاط البيع العام: للسوبر ماركت والمحلات العامة؛ يدعم الباركود والميزان، الدفع المتعدد، وإغلاق الوردية بمطابقة العجز والزيادة.
+
+saidalytek — منظومة الصيدليات والفروع: متابعة المخزون، التشغيلات، ومديونيات الموردين بنسخ سطح مكتب وأندرويد.
+
+Medclinic & Desktop Suite: إدارة العيادات، الصلاحيات، والنسخ الاحتياطي لـ SQL Server، إلى جانب حلول سطح مكتب بـ C# وWPF و.NET.
+
+5. معرض شاشات النظام (إدراج > صور أو Drive)
+ضع صور الشاشات واكتب تحت كل صورة جملة دعائية قصيرة:
+
+البيع السريع (POS): تجربة كاشير فورية مع بحث ذكي ودعم الموازين والفواتير المعلقة.
+
+المشتريات والتوريد: حساب تلقائي للمتوسط المرجح، معامل التحويل، وتواريخ الصلاحية.
+
+الجرد والتحويل بين الفروع: مطابقة فورية للرصيد وتتبع حالات الشحن والاستلام.
+
+العملاء والموردون: إدارة الحدود الائتمانية، سندات القبض والصرف، وكشوف الحساب.
+
+الخزينة وإغلاق الوردية: عدّ الفئات النقدية وحساب الفارق بدقة قبل الترحيل.
+
+الدخول بالـ PIN والصلاحيات: أمان تشغيلي ومراقبة كاملة لكل حركة حساسة.
+
+6. خارطة التطوير الذكية (ما نقدمه في التحديثات)
+مزامنة ذكية Offline-First: استمرار البيع دون انقطاع والرفع التلقائي عند عودة الشبكة.
+
+مصمم ملصقات وباركود الميزان: طباعة حرارية مرنة لمقاسات متعددة.
+
+إشعارات وتقارير فورية: إرسال إيصالات عبر واتساب وتقارير PDF عربية بتفقيط الجنيه المصري.
+
+7. دعوة لاتخاذ إجراء (إدراج > زر)
+نص الزر: اطلب عرضاً تجريبياً للنظام
+
+الرابط: ضع رابط واتساب الخاص بك ([https://wa.me/20XXXXXXXXXX](https://wa.me/20XXXXXXXXXX)) مع رسالة جاهزة مثل: مرحباً نُظمي الذكية، أرغب في تجربة نظام POS.
+
+8. تذييل الصفحة (Footer)
+نُظمي الذكية (Nuzmi Smart Systems) — أنظمة POS • إدارة مخزون • تطبيقات متعددة المنصات | للتخصيص والدعم الفني المباشر عبر واتساب.
+
+هل تريد صياغة رسالة تعريفية قصيرة لإرسالها للعملاء على واتساب مع رابط الموقع؟
+
+نعم
+هل ينفع تظبط الصفحة دى ونرفعها محدثة
+
+لا أستطيع تعديل صفحة Google Sites المفتوحة في متصفحك مباشرة ولا رفعها نيابة عنك إلى حسابك، لأنني لا أملك صلاحية تحكم في متصفحك أو حساباتك الخارجية. لكن أقدر أساعدك فوراً بأسرع طريقتين عمليتين:
+
+تحديث سريع داخل Google Sites (3 دقائق): تستخدم النصوص الجاهزة لشركة نُظمي الذكية (Nuzmi Smart Systems) التي كتبناها، وتضغط نشر لتحديث الرابط الحالي.
+
+معاينة تفاعلية فورية هنا (أو كود جاهز للنشر): لو تحب، أقدر أجهز لك صفحة ويب دعائية كاملة لشركة نُظمي الذكية تعرض الشاشات والخدمات وتختبرها فوراً، أو نعملها على GitHub Pages / Vercel لو قررت تخرج عن قيود Google Sites.
+
+خطوات التحديث السريع في Google Sites (حسب شاشتك)
+غيّر اسم الموقع في الأعلى إلى نُظمي الذكية | Nuzmi Smart Systems والعنوان إلى حلول برمجية ذكية تُدير تجارتك بلا أخطاء.   
+image_b41c03.jpg
+
+أضف مربعات النص والصور بنفس ترتيب الأقسام (نبذة الشركة، لماذا نُظمي، الأنظمة، معرض الشاشات، خارطة التطوير، زر واتساب).
+
+اضغط نشر في أعلى اليسار ليُحدَّث موقعك العام.
+
+هل تريد أن أعمل لك معاينة تفاعلية لموقع نُظمي الذكية الآن؟
+
+نعم
+عاوز اضيف صفحة ويب جاهزة الى الشاشة الرئيسية
+
+في Google Sites، لا يمكنك استيراد ملف index.html كامل ليكون هو الشاشة الرئيسية بالكامل (لأن أداة تضمين > رمز مضمّن تضع الكود داخل إطار iframe بحدود)، لكن يمكنك إدراج صفحة ويب جاهزة داخل الصفحة الرئيسية بطريقتين عمليتين:
+
+الطريقة 1: تضمين كود HTML/CSS جاهز داخل الصفحة الرئيسية (الأسرع)
+من القائمة اليسرى اضغط على إدراج (هي الآن على تبويب المظاهر).   
+image_b427bb.jpg
+
+اختر تضمين ثم تبويب رمز مضمّن.
+
+الصق الكود المختصر أدناه (نسخة خفيفة مناسبة لـ iframe في Google Sites بدون position: sticky أو تعارضات):
+
+HTML
+<div dir="rtl" style="font-family:Segoe UI,Tahoma,sans-serif;background:#0d1d26;color:#e8f1f5;padding:24px;border-radius:14px;border:1px solid #1e3b4b;">
+  <h2 style="margin:0 0 8px;color:#34d399;">Nuzmi Smart Systems</h2>
+  <p style="margin:0 0 16px;color:#cbd5e1;">حلول برمجية ذكية لنقاط البيع (POS)، إدارة المخزون متعدد الفروع، وتطبيقات سطح المكتب والموبايل.</p>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;">
+    <a href="#projects" style="background:#10b981;color:#052016;padding:10px 16px;border-radius:8px;text-decoration:none;font-weight:700;">استعراض الأنظمة</a>
+    <a href="https://wa.me/201000000000" target="_blank" rel="noopener" style="background:#122733;color:#e8f1f5;border:1px solid #1e3b4b;padding:10px 16px;border-radius:8px;text-decoration:none;">تواصل واتساب</a>
+  </div>
+</div>
+اضغط التالي ثم إدراج، واسحب الإطار ليأخذ عرض الصفحة الرئيسية.
+
+الطريقة 2: ربط صفحة ويب كاملة منشورة (الأفضل للعرض الاحترافي)
+إذا رفعت صفحة index.html الكاملة على استضافة مجانية (مثل GitHub Pages أو Vercel)، يمكنك في Google Sites اختيار تضمين > حسب عنوان URL ولصق الرابط لتظهر صفحتك الجاهزة داخل الصفحة الرئيسية، أو جعلها رابطاً مباشراً من زر في الشاشة الرئيسية.
+
+بعد الانتهاء، اضغط نشر في أعلى اليسار لتحديث الموقع العام.   
+image_b427bb.jpg
+
+ملاحظة مهمة بخصوص الصور داخل الكود المضمّن
+إذا أردت إظهار صور شاشات النظام داخل كود تضمين في Google Sites، استخدم روابط صور مباشرة متاحة للعامة (مثل روابط GitHub Raw أو استضافة الصور)، وليس مسارات محلية مثل ./assets/....
+
+هل تريد تحويل الكود الكامل لصفحة Nuzmi Smart Systems إلى كتلة تضمين جاهزة مع روابط صورك؟
+
+نعم
+ظهرت بالشكل دة عاوز الصفحة تكون اكثر احترافية وكاملة وضيف رقم التواصل 01002631822 نفس فكرة الكود بردو
+
+تمام يا محمود، البطاقة ظهرت كويس لكنها ضيقة في المنتصف لأن Google Sites بيحطها داخل إطار مضمّن، ومبروك النشر المبدئي. علشان تطلع أكثر احترافية وكاملة برقم التواصل 01002631822 (واتساب + اتصال مباشر)، خُد الكود الكامل ده في إدراج > تضمين > رمز مضمّن، وبعد ما تنزله اسحب المقابض يمين وشمال لحد ما يملأ عرض الصفحة بالكامل:   
+image_b42b9a.jpg
+
+HTML
+<div dir="rtl" style="font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:linear-gradient(145deg,#07131a 0%,#0d222d 60%,#091820 100%);color:#e8f1f5;padding:28px;border-radius:18px;border:1px solid #1f4456;box-shadow:0 14px 36px rgba(0,0,0,.35);">
+  <!-- Header -->
+  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding-bottom:18px;border-bottom:1px solid #1a3847;">
+    <div>
+      <span style="display:inline-block;background:rgba(16,185,129,.16);color:#6ee7b7;border:1px solid rgba(16,185,129,.35);padding:3px 12px;border-radius:999px;font-size:12px;font-weight:700;">شركة برمجيات ذكية متطورة</span>
+      <h1 style="margin:8px 0 4px;font-size:28px;color:#ffffff;letter-spacing:.2px;">Nuzmi Smart Systems</h1>
+      <p style="margin:0;color:#9bb8c7;font-size:14px;">حلول نقاط البيع (POS)، إدارة المخزون متعدد الفروع، والأنظمة المحاسبية والتطبيقات</p>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;">
+      <a href="https://wa.me/201002631822?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20Nuzmi%20Smart%20Systems%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%AA%D8%AC%D8%B1%D8%A8%D8%A9%20%D8%A7%D9%84%D9%86%D8%B8%D8%A7%D9%85." target="_blank" rel="noopener" style="background:#10b981;color:#052016;padding:11px 18px;border-radius:10px;text-decoration:none;font-weight:800;font-size:14px;">واتساب: 01002631822</a>
+      <a href="tel:01002631822" style="background:#122b38;color:#e8f1f5;border:1px solid #255066;padding:11px 16px;border-radius:10px;text-decoration:none;font-weight:700;font-size:14px;">اتصال مباشر</a>
+    </div>
+  </div>
+
+  <!-- KPI Strip -->
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:20px 0;">
+    <div style="background:#0b1a23;border:1px solid #1a3847;border-radius:12px;padding:14px;">
+      <div style="color:#34d399;font-size:18px;font-weight:800;">POS + ERP</div>
+      <div style="color:#9bb8c7;font-size:12px;margin-top:4px;">سوبر ماركت، محلات، وفروع</div>
+    </div>
+    <div style="background:#0b1a23;border:1px solid #1a3847;border-radius:12px;padding:14px;">
+      <div style="color:#38bdf8;font-size:18px;font-weight:800;">PostgreSQL</div>
+      <div style="color:#9bb8c7;font-size:12px;margin-top:4px;">دفتر مخزون ولقطة تكلفة</div>
+    </div>
+    <div style="background:#0b1a23;border:1px solid #1a3847;border-radius:12px;padding:14px;">
+      <div style="color:#34d399;font-size:18px;font-weight:800;">RBAC + PIN</div>
+      <div style="color:#9bb8c7;font-size:12px;margin-top:4px;">صلاحيات وسجل مراقبة كامل</div>
+    </div>
+    <div style="background:#0b1a23;border:1px solid #1a3847;border-radius:12px;padding:14px;">
+      <div style="color:#fbbf24;font-size:18px;font-weight:800;">Flutter / .NET</div>
+      <div style="color:#9bb8c7;font-size:12px;margin-top:4px;">سطح مكتب، أندرويد، وويب</div>
+    </div>
+  </div>
+
+  <!-- Products & Capabilities -->
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;">
+    <div style="background:#0e212c;border:1px solid #1d4052;border-radius:14px;padding:16px;">
+      <h3 style="margin:0 0 8px;color:#fff;font-size:16px;">نظام POS الشامل</h3>
+      <p style="margin:0;color:#b4cad6;font-size:13px;line-height:1.65;">قراءة باركود وميزان، وحدات متعددة بمعامل تحويل، فواتير معلقة، دفع متعدد، وإغلاق وردية بمطابقة الفارق.</p>
+    </div>
+    <div style="background:#0e212c;border:1px solid #1d4052;border-radius:14px;padding:16px;">
+      <h3 style="margin:0 0 8px;color:#fff;font-size:16px;">المخزون والمشتريات</h3>
+      <p style="margin:0;color:#b4cad6;font-size:13px;line-height:1.65;">متوسط مرجح تلقائي، تواريخ صلاحية وتشغيلة، جرد دوري ومستمر، وتحويلات بين الفروع مع سجل حركات.</p>
+    </div>
+    <div style="background:#0e212c;border:1px solid #1d4052;border-radius:14px;padding:16px;">
+      <h3 style="margin:0 0 8px;color:#fff;font-size:16px;">أنظمة مخصصة (saidalytek &amp; Clinics)</h3>
+      <p style="margin:0;color:#b4cad6;font-size:13px;line-height:1.65;">تطوير وتخصيص منظومات الصيدليات والعيادات والتقارير المالية مع نسخ احتياطية آمنة.</p>
+    </div>
+  </div>
+
+  <!-- Footer CTA -->
+  <div style="margin-top:20px;padding-top:14px;border-top:1px solid #1a3847;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;font-size:13px;color:#9bb8c7;">
+    <span>Nuzmi Smart Systems — دقة محاسبية وسرعة تشغيل</span>
+    <span style="color:#6ee7b7;font-weight:700;">للطلب والدعم الفني: 01002631822</span>
+  </div>
+</div>
+ملاحظة سريعة بعد اللصق
+احذف البطاقة القديمة الصغيرة علشان ما يحصلش تكرار.
+
+بعد الضغط على إدراج، اسحب الإطار من الجوانب ليأخذ عرض الصفحة كاملة، ثم اضغط نشر فوق على اليسار لتحديث الموقع العام.   
+image_b42b9a.jpg
+
+ظهرت كدة انا عاوز تكون بكامل الصفحة مش فى جزء بس بكامل الصفحة
+
+السبب إن البطاقة لسه ماخدة عرض جزئي هو قيد تقني في Google Sites نفسه: أي كود يدخل عن طريق تضمين > رمز مضمّن بيتحط جوه iframe بمقاس محدد، ومهما سحبت المقابض في محرر Google Sites بيفضل في هوامش يمين وشمال ومش بيقدر يغطي عرض الشاشة من الحافة للحافة زي صفحة ويب حقيقية.   
+image_b42f7b.jpg
+
+عشان يظهر بكامل الصفحة فعلاً بدون إطار مقصوص، عندك حلين فقط:
+
+الحل 1: توسيعه لأقصى حد داخل Google Sites (أقرب نتيجة حالياً)
+اضغط على البطاقة المضمّنة في الصفحة.   
+image_b42f7b.jpg
+
+اسحب الدائرة الزرقاء اللي في اليمين لآخر اليمين، واللي في الشمال لآخر الشمال.
+
+غيّر خلفية القسم في Google Sites (من شريط الأدوات اللي على يمين/يسار القسم) إلى لون داكن قريب من #07131a عشان الهوامش تندمج مع الكود.
+
+اضغط نشر في أعلى اليسار.   
+image_b42f7b.jpg
+
+الحل 2: تخليه بكامل الصفحة 100% (الطريقة الصح)
+Google Sites مش هيعمل كده بالكود المضمّن مهما عدّلنا الـ HTML.
+
+الحل الحقيقي لكامل الصفحة إنك ترفع ملف index.html على Vercel أو GitHub Pages (زي ما شرحنا في أول المحادثة)، وهناك هياخد 100% من عرض الشاشة والموبايل بدون أي iframe.
+
+ولو مصر تفضل على نفس رابط Google Sites الحالي، اعمل زر كبير في الصفحة الرئيسية باسم "فتح العرض الكامل" يفتح رابط Vercel/GitHub Pages في تاب جديدة.
+
+لو حابب، أقدر أكتب لك سكريبت بسيط أو أرتب لك خطوات رفعه على Vercel في 3 دقائق من غير تعقيد.
+
+GitHub Pages ازاى ارفع صفحة index.html
+
+لرفع index.html على GitHub Pages وتشغيله بكامل عرض الشاشة بدون أي إطار iframe، اتبع الخطوات التالية بالترتيب:
+
+1. تجهيز الملفات محلياً
+ضع ملف index.html في مجلد (مثلاً nuzmi-site).
+
+إذا كان لديك صور لشاشات النظام، ضعها داخل مجلد فرعي assets/ وتأكد أن أسماءها في الكود مطابقة تماماً لأحرف وأسماء الملفات (مراعاة الحروف الكبيرة/الصغيرة لأن استضافة GitHub حساسة لحالة الأحرف).
+
+2. إنشاء مستودع على GitHub
+ادخل إلى حسابك على GitHub واضغط New repository.
+
+اكتب اسماً واضحاً (مثلاً nuzmi-smart-systems).
+
+اجعل المستودع Public (للتفعيل المجاني المباشر لـ GitHub Pages).
+
+اضغط Create repository.
+
+3. رفع index.html (من المتصفح بدون أوامر)
+داخل المستودع الجديد، اضغط Add file ثم Upload files.
+
+اسحب index.html (ومجلد assets إن وُجد) إلى منطقة الرفع.
+
+اكتب رسالة حفظ بسيطة (مثل Add index.html) واضغط Commit changes.
+
+4. تفعيل GitHub Pages
+من شريط المستودع العلوي افتح Settings.
+
+من القائمة الجانبية اختر Pages.
+
+تحت Build and deployment > Source اختر Deploy from a branch.
+
+اختر الفرع main والمجلد /(root) ثم اضغط Save.
+
+انتظر دقيقة إلى دقيقتين وحدّث الصفحة ليظهر لك الرابط المباشر:
+https://اسم_المستخدم.github.io/nuzmi-smart-systems/
+
+ربطه بصفحتك الحالية على Google Sites (اختياري)
+إذا أردت الإبقاء على عنوان Nuzmi Smart Systems في Google Sites، أضف زر "فتح الموقع الكامل" يوجه إلى رابط GitHub Pages في نافذة جديدة بدلاً من الاعتماد على التضمين الضيق.
+
+هل تريد أن أعدّل لك نسخة index.html الخاصة بـ Nuzmi Smart Systems برقم 01002631822 لتكون جاهزة للرفع الفوري على GitHub Pages؟
+
+فين
+
+في الصفحة الحالية (Dashboard) على GitHub، تبدأ بإنشاء مستودع جديد من علامة + الموجودة في الشريط العلوي جهة اليمين (بجانب أيقونة الحساب).   
+image_be1c05.png
+
+الخطوات من شاشتك الآن
+اضغط على + في الشريط العلوي، ثم اختر New repository.   
+image_be1c05.png
+
+اكتب اسم المستودع، مثلاً: nuzmi-smart-systems.
+
+اختر Public، ثم اضغط Create repository.
+
+داخل المستودع الجديد، اضغط Add file ثم Upload files لرفع index.html (ومجلد assets إن وُجد).
+
+بعد الحفظ، ادخل على Settings > Pages، واختر Deploy from a branch ثم الفرع main والمجلد /(root) واضغط Save.
+
+ملاحظة سريعة
+لو لم يظهر لك زر Upload files في مستودع فارغ، ستجد في صفحة المستودع خيار uploading an existing file ضمن التعليمات السريعة — اضغط عليه لرفع الملفات مباشرة.
+
+ممتاز يا محمود، المستودع drmemo99/nuzmi-smart-systems اتعمل وبقى جاهز للرفع. من نفس الشاشة اللي قدامك، اتبع الخطوات دي بالترتيب:   
+image_be2069.png
+
+1. رفع index.html (أسرع طريقة من المتصفح)
+في صندوق Quick setup اضغط على الرابط الأزرق uploading an existing file.   
+image_be2069.png
+
+اسحب ملف index.html (ولو عندك مجلد assets بصور الشاشات ارفعه معاه) إلى صفحة الرفع.
+
+انزل تحت واضغط Commit changes.
+
+2. تفعيل GitHub Pages
+من الشريط العلوي للمستودع اضغط على Settings.   
+image_be2069.png
+
+من القائمة الجانبية اختار Pages.
+
+تحت Build and deployment > Source اختار Deploy from a branch.
+
+اختار الفرع main والمجلد /(root) واضغط Save.
+
+استنى دقيقة أو دقيقتين وحدث الصفحة؛ هيظهر لك رابط موقعك المباشر:
+[https://drmemo99.github.io/nuzmi-smart-systems/](https://drmemo99.github.io/nuzmi-smart-systems/)   
+image_be2069.png
+
+3. الخطوة الأخيرة (اختياري)
+جرب افتح الرابط في تبويب جديد عشان تتأكد إن الصفحة ظهرت بكامل عرض الشاشة ورقم 01002631822 شغال.
+
+لو حبيت تخلي Google Sites يفتح نفس الرابط بكامل الشاشة، حط زر "فتح العرض الكامل" يوجه على رابط GitHub Pages.
+
+لو حبيت أكتب لك نسخة index.html جاهزة ومحدثة لـ Nuzmi Smart Systems برقم 01002631822 عشان ترفعها على طول، قولي.
+
+ارسل لى ملف HTML واحد بدون صور يكون تصميم عصرى وعالمى وجذاب وصيف بعض المعلومات عنى وضيف كل الادوات المطلوبة
+
+Your HTML file is ready
+
+رمز HTML
+index
+ HTML 
+جهزت لك ملف index.html واحداً مستقلاً بدون أي صور خارجية بتصميم عصري داكن (Emerald + Cyan) متجاوب مع الموبايل وسطح المكتب، ويضم نبذة عنك، أنظمتك، خارطة التطوير، ورقم التواصل 01002631822 مع زر نسخ وروابط واتساب واتصال مباشر.
+
+الأدوات التفاعلية المدمجة داخل الملف
+حاسبة المتوسط المرجح والربح: تحسب الرصيد الجديد، متوسط التكلفة المرجح، ربح الوحدة، وهامش الربح.
+
+تفقيط الجنيه المصري: تحوّل المبالغ الرقمية إلى تفقيط عربي مع نسخ فوري.
+
+مطابقة إغلاق الوردية: تقارن النقدية المتوقعة بالدرج مع الفعلي وتُظهر العجز أو الزيادة.
+
+محلل باركود الميزان (EAN-13): يستخرج كود الصنف، الوزن أو القيمة، ورقم التحقق.
+
+منشئ رسالة واتساب وعرض سعر: يولّد رسالة جاهزة للعملاء مرتبطة مباشرة برقم 01002631822.
+
+خطوة الرفع السريعة على GitHub Pages
+ارفع الملف index.html إلى مستودعك drmemo99/nuzmi-smart-systems عبر uploading an existing file، ثم فعّل Settings > Pages على الفرع main والمجلد /(root) ليفتح بكامل عرض الشاشة.
+
+
+بلغت سقف الاستخدام. سيتجدّد سقف الاستخدام في ‎23 ديسمبر
+بلغت سقف الاستخدام · سيتجدّد سقف الاستخدام في ‎23 ديسمبر
+عرض بيانات الاستخدام
+ترقية
+
+
+
+
+
+‫Gemini هو نموذج ذكاء اصطناعي وقد يعرض معلومات خاطئة.
+
+جارٍ تحليل البيانات
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nuzmi Smart Systems | محمود — أنظمة POS ومخزون وتطبيقات ذكية</title>
+  <style>
+    :root {
+      --bg: #060d13;
+      --surface: rgba(13, 25, 34, 0.88);
+      --surface-solid: #0d1922;
+      --surface-elevated: #132634;
+      --border: rgba(125, 211, 252, 0.14);
+      --border-strong: rgba(16, 185, 129, 0.35);
+      --text: #eef6fa;
+      --muted: #9ab4c2;
+      --emerald: #10b981;
+      --emerald-soft: rgba(16, 185, 129, 0.14);
+      --cyan: #0ea5e9;
+      --cyan-soft: rgba(14, 165, 233, 0.14);
+      --amber: #f59e0b;
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --shadow: 0 24px 60px rgba(0, 0, 0, 0.42);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "Segoe UI", "Tahoma", "Noto Sans Arabic", Arial, sans-serif;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(16, 185, 129, 0.16), transparent 36%),
+        radial-gradient(circle at 88% 12%, rgba(14, 165, 233, 0.16), transparent 38%),
+        radial-gradient(circle at 50% 100%, rgba(16, 185, 129, 0.08), transparent 45%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      min-height: 100vh;
+    }
+
+    .container {
+      width: min(1180px, 92vw);
+      margin: 0 auto;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(14px);
+      background: rgba(6, 13, 19, 0.82);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 15px 0;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--emerald), var(--cyan));
+      color: #041410;
+      font-weight: 900;
+      font-size: 1.05rem;
+      box-shadow: 0 8px 24px rgba(16, 185, 129, 0.28);
+    }
+
+    .brand-title { font-weight: 800; font-size: 1.08rem; letter-spacing: 0.2px; }
+    .brand-sub { color: var(--muted); font-size: 0.78rem; }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 600;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover, .nav-links a.active { color: #6ee7b7; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #041b13;
+      box-shadow: 0 10px 26px rgba(16, 185, 129, 0.26);
+    }
+    .btn-secondary {
+      background: var(--surface-elevated);
+      color: var(--text);
+      border-color: var(--border);
+    }
+    .btn-secondary:hover { border-color: var(--border-strong); }
+    .btn-sm { padding: 8px 13px; font-size: 0.84rem; border-radius: 10px; }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 38px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--emerald-soft);
+      border: 1px solid var(--border-strong);
+      color: #6ee7b7;
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4.2vw, 3.1rem);
+      line-height: 1.18;
+      font-weight: 900;
+      margin-bottom: 16px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, #34d399 0%, #38bdf8 65%, #a7f3d0 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.04rem;
+      max-width: 62ch;
+      margin-bottom: 24px;
+    }
+
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
+
+    .trust-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .trust-chip {
+      padding: 6px 12px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      color: #cfe3ee;
+      font-size: 0.83rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-panel {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      background: linear-gradient(160deg, rgba(16, 185, 129, 0.12), rgba(13, 25, 34, 0.94) 45%, rgba(14, 165, 233, 0.1));
+      border-color: rgba(52, 211, 153, 0.28);
+    }
+
+    .panel-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #6ee7b7;
+      font-weight: 800;
+    }
+
+    .metric-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .metric-box {
+      background: rgba(6, 13, 19, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .metric-val { font-size: 1.28rem; font-weight: 900; color: #ffffff; }
+    .metric-key { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+
+    /* Sections */
+    section { padding: 52px 0; }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .section-title { font-size: clamp(1.45rem, 2.5vw, 2rem); font-weight: 850; }
+    .section-desc { color: var(--muted); max-width: 56ch; font-size: 0.96rem; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+
+    /* Stack & Filter */
+    .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+    .filter-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-solid);
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+    .filter-btn.active {
+      background: var(--emerald-soft);
+      border-color: var(--border-strong);
+      color: #6ee7b7;
+    }
+
+    .stack-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .tag {
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      color: #d7ebf5;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    /* Interactive Tools */
+    .tool-tabs {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .tab-btn {
+      padding: 11px 18px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-solid);
+      color: var(--muted);
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(14, 165, 233, 0.16));
+      color: #ffffff;
+      border-color: var(--border-strong);
+    }
+
+    .tool-panel { display: none; }
+    .tool-panel.active { display: block; }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    label { display: block; font-size: 0.84rem; color: #cfe3ee; font-weight: 700; margin-bottom: 6px; }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: #071219;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--emerald);
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15);
+    }
+
+    .result-box {
+      background: #071219;
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      padding: 18px;
+      margin-top: 14px;
+    }
+
+    .result-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .result-item {
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .result-item .k { font-size: 0.78rem; color: var(--muted); }
+    .result-item .v { font-size: 1.15rem; font-weight: 850; color: #34d399; margin-top: 2px; }
+
+    .tafkeet-output {
+      margin-top: 12px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      color: #d1fae5;
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .code-box {
+      direction: ltr;
+      text-align: left;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 0.84rem;
+      background: #040b10;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      overflow-x: auto;
+      color: #bae6fd;
+      white-space: pre-wrap;
+    }
+
+    /* Roadmap */
+    .status {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+    .status-live { background: var(--emerald-soft); color: #6ee7b7; border: 1px solid var(--border-strong); }
+    .status-wip { background: rgba(245, 158, 11, 0.16); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.36); }
+    .status-plan { background: var(--cyan-soft); color: #7dd3fc; border: 1px solid rgba(14, 165, 233, 0.36); }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 30px 0 44px;
+      margin-top: 24px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 22px;
+      z-index: 90;
+      background: #06281d;
+      color: #a7f3d0;
+      border: 1px solid #10b981;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.22s ease;
+      pointer-events: none;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 960px) {
+      .hero { grid-template-columns: 1fr; padding-top: 40px; }
+      .grid-3 { grid-template-columns: 1fr; }
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#top">
+        <div class="brand-mark">NS</div>
+        <div>
+          <div class="brand-title">Nuzmi Smart Systems</div>
+          <div class="brand-sub">محمود • هندسة أنظمة POS والمخزون</div>
+        </div>
+      </a>
+      <nav class="nav-links">
+        <a href="#about">عني</a>
+        <a href="#systems">الأنظمة</a>
+        <a href="#tools">الأدوات الذكية</a>
+        <a href="#roadmap">الخطة</a>
+        <a href="#contact">تواصل</a>
+      </nav>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a class="btn btn-secondary btn-sm" href="tel:01002631822">01002631822</a>
+        <a class="btn btn-primary btn-sm" target="_blank" rel="noopener" href="https://wa.me/201002631822?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20Nuzmi%20Smart%20Systems%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%AA%D8%AC%D8%B1%D8%A8%D8%A9%20%D8%A7%D9%84%D9%86%D8%B8%D8%A7%D9%85.">واتساب</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div>
+        <div class="pill">نُظمي الذكية • أنظمة تشغيل ومحاسبة بدون تعقيد</div>
+        <h1>هندسة <span class="gradient-text">نقاط البيع والمخزون</span> والتطبيقات الذكية</h1>
+        <p>
+          أنا <strong>محمود</strong>، مطور أنظمة وقواعد بيانات أعمل على بناء منظومات POS متعددة الفروع،
+          دفاتر حركة مخزون غير قابلة للتلاعب، وتطبيقات سطح مكتب وموبايل وويب للأنشطة التجارية
+          والصيدليات والعيادات.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#tools">جرّب الأدوات التفاعلية</a>
+          <a class="btn btn-secondary" href="#systems">استعراض الأنظمة</a>
+          <button class="btn btn-secondary" type="button" onclick="copyText('01002631822', 'تم نسخ رقم التواصل 01002631822')">نسخ الرقم</button>
+        </div>
+        <div class="trust-row">
+          <span class="trust-chip">PostgreSQL &amp; PL/pgSQL</span>
+          <span class="trust-chip">Flutter • C# / .NET • Angular</span>
+          <span class="trust-chip">RBAC + PIN + Audit Logs</span>
+          <span class="trust-chip">متوسط مرجح ولقطة تكلفة</span>
+        </div>
+      </div>
+
+      <aside class="card hero-panel">
+        <div>
+          <div class="panel-label">ملخص القدرات الهندسية</div>
+          <h2 style="font-size:1.35rem;margin-top:6px;">جاهز للتشغيل الفعلي والتخصيص</h2>
+          <p style="color:var(--muted);font-size:0.9rem;margin-top:6px;">
+            تصميم معماري يركز على سلامة القيود، سرعة الكاشير، وضمان ثبات تقارير الأرباح عند تعديل الأسعار.
+          </p>
+        </div>
+        <div class="metric-grid">
+          <div class="metric-box">
+            <div class="metric-val">POS + ERP</div>
+            <div class="metric-key">فروع، ورديات، ومرتجعات</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-val">Ledger</div>
+            <div class="metric-key">دفتر مخزون ولقطة تكلفة</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-val">Multi-OS</div>
+            <div class="metric-key">ويندوز، أندرويد، وويب</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-val">01002631822</div>
+            <div class="metric-key">دعم مباشر وواتساب</div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- About -->
+    <section id="about">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">نبذة عني وعن المنهجية</h2>
+          <p class="section-desc">أجمع بين خبرة التشغيل الميداني (خصوصاً في الصيدليات والأنشطة التجارية) وهندسة البرمجيات العملية.</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3 style="font-size:1.15rem;margin-bottom:10px;color:#6ee7b7;">الخبرات والمجالات</h3>
+          <p style="color:var(--muted);font-size:0.95rem;margin-bottom:14px;">
+            أطوّر أنظمة نقاط بيع ومخزون متعددة الفروع، وأدوات أتمتة محاسبية (مثل التفقيط العربي وتكامل واتساب)،
+            مع قدرة عالية على تشغيل الحلول بكفاءة على البيئات الحديثة والعتيدة.
+          </p>
+          <div class="stack-tags">
+            <span class="tag">PostgreSQL / Supabase</span>
+            <span class="tag">SQL Server 2022</span>
+            <span class="tag">Flutter &amp; Dart</span>
+            <span class="tag">C# (.NET 8 / WPF / WinForms)</span>
+            <span class="tag">Python (FastAPI)</span>
+            <span class="tag">Angular &amp; Spring Boot</span>
+            <span class="tag">Excel VBA</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="font-size:1.15rem;margin-bottom:10px;color:#7dd3fc;">العمق المحاسبي والتشغيلي</h3>
+          <ul style="list-style:none;display:grid;gap:10px;color:#d6e8f2;font-size:0.93rem;">
+            <li><strong>دفتر حركة المخزون:</strong> كل حركة دخول أو خروج تُسجّل كقيد مرجعي مع تحديث ذري للرصيد.</li>
+            <li><strong>لقطة تكلفة البيع:</strong> حفظ تكلفة الوحدة لحظة البيع لحماية تقارير الأرباح التاريخية.</li>
+            <li><strong>صلاحيات ومراقبة:</strong> تحكم في الخصم وتعديل السعر والمرتجعات وإغلاق الوردية مع سجل تدقيق.</li>
+            <li><strong>وحدات متعددة وباركود:</strong> معاملات تحويل دقيقة ودعم أصناف الميزان والتشغيلات.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Systems -->
+    <section id="systems">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">الأنظمة والمنتجات</h2>
+          <p class="section-desc">صفِّ المشاريع حسب التخصص لاستعراض نطاق العمل والتقنيات المستخدمة.</p>
+        </div>
+        <div class="filter-bar" style="margin-bottom:0;">
+          <button class="filter-btn active" type="button" onclick="filterSystems('all', this)">الكل</button>
+          <button class="filter-btn" type="button" onclick="filterSystems('pos', this)">POS &amp; ERP</button>
+          <button class="filter-btn" type="button" onclick="filterSystems('health', this)">الصيدليات والعيادات</button>
+          <button class="filter-btn" type="button" onclick="filterSystems('apps', this)">تطبيقات وأتمتة</button>
+        </div>
+      </div>
+
+      <div class="grid-3" id="systems-grid">
+        <article class="card system-card" data-cat="pos">
+          <span class="status status-live">معمارية جاهزة</span>
+          <h3 style="font-size:1.12rem;margin-bottom:8px;">Nuzmi POS — نظام نقاط البيع العام</h3>
+          <p style="color:var(--muted);font-size:0.92rem;margin-bottom:14px;">
+            للسوبر ماركت والمحلات متعددة الفروع: باركود وميزان، وحدات متعددة، فواتير معلقة، دفع متعدد، وإغلاق وردية بمطابقة الفارق.
+          </p>
+          <div class="stack-tags">
+            <span class="tag">PostgreSQL</span>
+            <span class="tag">PL/pgSQL</span>
+            <span class="tag">RBAC + PIN</span>
+          </div>
+        </article>
+
+        <article class="card system-card" data-cat="health">
+          <span class="status status-live">نسخ سطح مكتب وأندرويد</span>
+          <h3 style="font-size:1.12rem;margin-bottom:8px;">saidalytek — إدارة الصيدليات</h3>
+          <p style="color:var(--muted);font-size:0.92rem;margin-bottom:14px;">
+            منظومة متعددة الفروع لمتابعة المخزون والتشغيلات والمبيعات والموردين مع قاعدة بيانات علائقية.
+          </p>
+          <div class="stack-tags">
+            <span class="tag">Flutter</span>
+            <span class="tag">PostgreSQL</span>
+            <span class="tag">Multi-Branch</span>
+          </div>
+        </article>
+
+        <article class="card system-card" data-cat="health">
+          <span class="status status-live">نظام تشغيلي</span>
+          <h3 style="font-size:1.12rem;margin-bottom:8px;">Medclinic — إدارة العيادات</h3>
+          <p style="color:var(--muted);font-size:0.92rem;margin-bottom:14px;">
+            تسجيل المرضى، صلاحيات المستخدمين، طباعة الإيصالات، ونسخ احتياطي منظم لقواعد SQL Server.
+          </p>
+          <div class="stack-tags">
+            <span class="tag">C#</span>
+            <span class="tag">WPF / WinForms</span>
+            <span class="tag">SQL Server</span>
+          </div>
+        </article>
+
+        <article class="card system-card" data-cat="apps">
+          <span class="status status-live">أدوات عملية</span>
+          <h3 style="font-size:1.12rem;margin-bottom:8px;">أتمتة إكسل والتفقيط العربي</h3>
+          <p style="color:var(--muted);font-size:0.92rem;margin-bottom:14px;">
+            ماكروهات VBA لتحويل الأرقام إلى تفقيط بالجنيه المصري وتكامل الرسائل التشغيلية مع واتساب.
+          </p>
+          <div class="stack-tags">
+            <span class="tag">Excel VBA</span>
+            <span class="tag">التفقيط</span>
+            <span class="tag">WhatsApp</span>
+          </div>
+        </article>
+
+        <article class="card system-card" data-cat="apps">
+          <span class="status status-live">تطبيقات ويب وموبايل</span>
+          <h3 style="font-size:1.12rem;margin-bottom:8px;">منصات ويب وتطبيقات متكاملة</h3>
+          <p style="color:var(--muted);font-size:0.92rem;margin-bottom:14px;">
+            بناء واجهات حديثة وواجهات برمجية (APIs) مع تكامل قواعد البيانات السحابية والمحلية.
+          </p>
+          <div class="stack-tags">
+            <span class="tag">Angular</span>
+            <span class="tag">Spring Boot</span>
+            <span class="tag">FastAPI</span>
+          </div>
+        </article>
+
+        <article class="card system-card" data-cat="pos">
+          <span class="status status-wip">قيد التطوير</span>
+          <h3 style="font-size:1.12rem;margin-bottom:8px;">مزامنة Offline ومصمم ملصقات</h3>
+          <p style="color:var(--muted);font-size:0.92rem;margin-bottom:14px;">
+            طابور مزامنة ذكي عند انقطاع الشبكة، وطباعة باركود حراري وميزان EAN-13 مع تقارير PDF عربية.
+          </p>
+          <div class="stack-tags">
+            <span class="tag">Offline Queue</span>
+            <span class="tag">EAN-13</span>
+            <span class="tag">PDF Reports</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Interactive Tools Suite -->
+    <section id="tools">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">مجموعة الأدوات الذكية المدمجة</h2>
+          <p class="section-desc">أدوات عملية مباشرة داخل الملف الواحد لمحاكاة الحسابات المحاسبية، التفقيط، والباركود.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="tool-tabs" role="tablist">
+          <button class="tab-btn active" type="button" onclick="switchTool('cost-tool', this)">1. حاسبة المتوسط المرجح والربح</button>
+          <button class="tab-btn" type="button" onclick="switchTool('tafkeet-tool', this)">2. تفقيط الجنيه المصري</button>
+          <button class="tab-btn" type="button" onclick="switchTool('shift-tool', this)">3. مطابقة إغلاق الوردية</button>
+          <button class="tab-btn" type="button" onclick="switchTool('scale-tool', this)">4. محلل باركود الميزان (EAN-13)</button>
+          <button class="tab-btn" type="button" onclick="switchTool('wa-tool', this)">5. منشئ رسالة واتساب وعرض سعر</button>
+        </div>
+
+        <!-- Tool 1: Weighted Average Cost -->
+        <div id="cost-tool" class="tool-panel active">
+          <h3 style="font-size:1.08rem;margin-bottom:10px;">حساب المتوسط المرجح للتكلفة (Weighted Average Cost)</h3>
+          <div class="form-grid">
+            <div>
+              <label for="cur-qty">الرصيد الحالي (بالوحدة الأساسية)</label>
+              <input id="cur-qty" type="number" step="any" value="100" />
+            </div>
+            <div>
+              <label for="cur-cost">متوسط التكلفة الحالي</label>
+              <input id="cur-cost" type="number" step="any" value="25" />
+            </div>
+            <div>
+              <label for="new-qty">كمية الشراء الجديدة</label>
+              <input id="new-qty" type="number" step="any" value="50" />
+            </div>
+            <div>
+              <label for="new-cost">تكلفة الوحدة الجديدة</label>
+              <input id="new-cost" type="number" step="any" value="31" />
+            </div>
+            <div>
+              <label for="sell-price">سعر البيع المقترح</label>
+              <input id="sell-price" type="number" step="any" value="38" />
+            </div>
+          </div>
+          <button class="btn btn-primary" type="button" onclick="calcAvgCost()">احسب التكلفة والربح</button>
+          <div class="result-box" id="avg-cost-result"></div>
+        </div>
+
+        <!-- Tool 2: Tafkeet -->
+        <div id="tafkeet-tool" class="tool-panel">
+          <h3 style="font-size:1.08rem;margin-bottom:10px;">تحويل المبالغ إلى تفقيط عربي (جنيه مصري / قرش)</h3>
+          <div class="form-grid">
+            <div>
+              <label for="tafkeet-amount">المبلغ الرقمي</label>
+              <input id="tafkeet-amount" type="number" step="0.01" value="12450.75" />
+            </div>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button class="btn btn-primary" type="button" onclick="runTafkeet()">توليد التفقيط</button>
+            <button class="btn btn-secondary" type="button" onclick="copyTafkeet()">نسخ النص</button>
+          </div>
+          <div class="tafkeet-output" id="tafkeet-output"></div>
+        </div>
+
+        <!-- Tool 3: Shift Reconciliation -->
+        <div id="shift-tool" class="tool-panel">
+          <h3 style="font-size:1.08rem;margin-bottom:10px;">مطابقة عهدة وإغلاق الوردية</h3>
+          <div class="form-grid">
+            <div>
+              <label for="opening-cash">رصيد فتح الوردية (عهدة)</label>
+              <input id="opening-cash" type="number" step="any" value="1000" />
+            </div>
+            <div>
+              <label for="cash-sales">مبيعات نقدية خلال الوردية</label>
+              <input id="cash-sales" type="number" step="any" value="6450" />
+            </div>
+            <div>
+              <label for="cash-out">مصروفات / مسحوبات نقدية</label>
+              <input id="cash-out" type="number" step="any" value="350" />
+            </div>
+            <div>
+              <label for="counted-cash">النقدية الفعلية المعدودة بالدرج</label>
+              <input id="counted-cash" type="number" step="any" value="7080" />
+            </div>
+          </div>
+          <button class="btn btn-primary" type="button" onclick="calcShift()">مطابقة الوردية</button>
+          <div class="result-box" id="shift-result"></div>
+        </div>
+
+        <!-- Tool 4: Scale Barcode Parser -->
+        <div id="scale-tool" class="tool-panel">
+          <h3 style="font-size:1.08rem;margin-bottom:10px;">محلل باركود الميزان الإلكتروني (EAN-13)</h3>
+          <div class="form-grid">
+            <div>
+              <label for="barcode-input">كود الباركود (13 رقماً)</label>
+              <input id="barcode-input" type="text" maxlength="13" value="2100450012508" />
+            </div>
+            <div>
+              <label for="prefix-len">طول بادئة الصنف (شامل بادئة الميزان)</label>
+              <select id="prefix-len">
+                <option value="7" selected>7 أرقام (بادئة 21 + كود 5 أرقام)</option>
+                <option value="6">6 أرقام (بادئة 20 + كود 4 أرقام)</option>
+              </select>
+            </div>
+            <div>
+              <label for="scale-mode">نوع القيمة في الكود</label>
+              <select id="scale-mode">
+                <option value="weight" selected>وزن بالكيلوجرام (÷ 1000)</option>
+                <option value="price">قيمة مالية (÷ 100)</option>
+              </select>
+            </div>
+          </div>
+          <button class="btn btn-primary" type="button" onclick="parseScaleBarcode()">تحليل الكود</button>
+          <div class="result-box" id="barcode-result"></div>
+        </div>
+
+        <!-- Tool 5: WhatsApp Pitch Builder -->
+        <div id="wa-tool" class="tool-panel">
+          <h3 style="font-size:1.08rem;margin-bottom:10px;">منشئ رسالة عرض نظام أو طلب دعم (واتساب)</h3>
+          <div class="form-grid">
+            <div>
+              <label for="client-name">اسم العميل أو النشاط</label>
+              <input id="client-name" type="text" value="سوبر ماركت البركة" />
+            </div>
+            <div>
+              <label for="branches-count">عدد الفروع</label>
+              <input id="branches-count" type="number" min="1" value="2" />
+            </div>
+            <div>
+              <label for="pkg-type">الباقة المطلوبة</label>
+              <select id="pkg-type">
+                <option value="Nuzmi POS عام">Nuzmi POS عام</option>
+                <option value="saidalytek للصيدليات">saidalytek للصيدليات</option>
+                <option value="Medclinic للعيادات">Medclinic للعيادات</option>
+              </select>
+            </div>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+            <button class="btn btn-secondary" type="button" onclick="buildWaMessage()">تحديث الرسالة</button>
+            <a class="btn btn-primary" id="wa-send-link" target="_blank" rel="noopener" href="#">إرسال عبر واتساب (01002631822)</a>
+          </div>
+          <div class="code-box" id="wa-preview"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Roadmap -->
+    <section id="roadmap">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">خارطة التطوير القادمة (Roadmap)</h2>
+          <p class="section-desc">إضافات قيد البناء لرفع كفاءة التشغيل اليومي للفروع.</p>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <span class="status status-wip">قيد التنفيذ</span>
+          <h3 style="font-size:1.08rem;margin-bottom:6px;">العمل Offline مع طابور مزامنة</h3>
+          <p style="color:var(--muted);font-size:0.92rem;">تسجيل الفواتير محلياً أثناء انقطاع الإنترنت ومزامنتها تلقائياً عند العودة.</p>
+        </div>
+        <div class="card">
+          <span class="status status-plan">مخطط له</span>
+          <h3 style="font-size:1.08rem;margin-bottom:6px;">مصمم ملصقات الباركود والميزان</h3>
+          <p style="color:var(--muted);font-size:0.92rem;">قوالب طباعة حرارية مرنة ودعم مباشر لباركود الميزان الإلكتروني.</p>
+        </div>
+        <div class="card">
+          <span class="status status-plan">مخطط له</span>
+          <h3 style="font-size:1.08rem;margin-bottom:6px;">إيصالات واتساب وتقارير PDF عربية</h3>
+          <p style="color:var(--muted);font-size:0.92rem;">مشاركة الفواتير وملخصات الورديات مع تفقيط تلقائي بالجنيه المصري.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <div class="card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;">
+        <div>
+          <span class="pill" style="margin-bottom:10px;">تواصل مباشر</span>
+          <h2 style="font-size:1.55rem;margin-bottom:6px;">جاهز لتخصيص النظام لنشاطك التجاري</h2>
+          <p style="color:var(--muted);font-size:0.95rem;">
+            الهاتف / واتساب: <strong style="color:#6ee7b7;">01002631822</strong> • Nuzmi Smart Systems
+          </p>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <a class="btn btn-primary" target="_blank" rel="noopener" href="https://wa.me/201002631822?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20Nuzmi%20Smart%20Systems%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%AA%D9%88%D8%A7%D8%B5%D9%84.">تواصل عبر واتساب</a>
+          <a class="btn btn-secondary" href="tel:01002631822">اتصال هاتفي</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+      <span>© 2026 Nuzmi Smart Systems — محمود. جميع الحقوق محفوظة.</span>
+      <span>ملف واحد مستقل • بدون صور خارجية • 01002631822</span>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+    }
+
+    function copyText(text, msg) {
+      navigator.clipboard?.writeText(text);
+      showToast(msg || 'تم النسخ');
+    }
+
+    function filterSystems(cat, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.system-card').forEach(card => {
+        const show = cat === 'all' || card.dataset.cat === cat;
+        card.style.display = show ? '' : 'none';
+      });
+    }
+
+    function switchTool(id, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tool-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(id).classList.add('active');
+    }
+
+    function fmt(n) {
+      return Number(n || 0).toLocaleString('ar-EG', { maximumFractionDigits: 2 });
+    }
+
+    function calcAvgCost() {
+      const cq = parseFloat(document.getElementById('cur-qty').value) || 0;
+      const cc = parseFloat(document.getElementById('cur-cost').value) || 0;
+      const nq = parseFloat(document.getElementById('new-qty').value) || 0;
+      const nc = parseFloat(document.getElementById('new-cost').value) || 0;
+      const sp = parseFloat(document.getElementById('sell-price').value) || 0;
+
+      const totalQty = cq + nq;
+      const avg = totalQty > 0 ? ((cq * cc) + (nq * nc)) / totalQty : 0;
+      const margin = sp > 0 ? ((sp - avg) / sp) * 100 : 0;
+      const profitPerUnit = sp - avg;
+
+      document.getElementById('avg-cost-result').innerHTML = `
+        <div style="font-weight:800;color:#6ee7b7;">نتيجة الترحيل المحاسبي</div>
+        <div class="result-grid">
+          <div class="result-item"><div class="k">الرصيد الجديد</div><div class="v">${fmt(totalQty)}</div></div>
+          <div class="result-item"><div class="k">المتوسط المرجح الجديد</div><div class="v">${fmt(avg)} ج.م</div></div>
+          <div class="result-item"><div class="k">ربح الوحدة التقديري</div><div class="v">${fmt(profitPerUnit)} ج.م</div></div>
+          <div class="result-item"><div class="k">هامش الربح</div><div class="v">${fmt(margin)}%</div></div>
+        </div>
+      `;
+    }
+
+    function tafkeetArabic(num) {
+      const ones = ['', 'واحد', 'اثنان', 'ثلاثة', 'أربعة', 'خمسة', 'ستة', 'سبعة', 'ثمانية', 'تسعة'];
+      const tens = ['', 'عشرة', 'عشرون', 'ثلاثون', 'أربعون', 'خمسون', 'ستون', 'سبعون', 'ثمانون', 'تسعون'];
+      const hundreds = ['', 'مائة', 'مائتان', 'ثلاثمائة', 'أربعمائة', 'خمسمائة', 'ستمائة', 'سبعمائة', 'ثمانمائة', 'تسعمائة'];
+
+      function groupToWords(n) {
+        n = Math.floor(n);
+        if (n === 0) return '';
+        const h = Math.floor(n / 100);
+        const rem = n % 100;
+        const parts = [];
+        if (h) parts.push(hundreds[h]);
+        if (rem > 0) {
+          if (rem < 10) parts.push(ones[rem]);
+          else if (rem === 10) parts.push('عشرة');
+          else if (rem < 20) parts.push(ones[rem - 10] + ' عشر');
+          else {
+            const o = rem % 10;
+            const t = Math.floor(rem / 10);
+            parts.push(o ? (ones[o] + ' و' + tens[t]) : tens[t]);
+          }
+        }
+        return parts.join(' و');
+      }
+
+      const clean = Math.max(0, Number(num) || 0);
+      const pounds = Math.floor(clean);
+      const piasters = Math.round((clean - pounds) * 100);
+
+      const millions = Math.floor(pounds / 1000000);
+      const thousands = Math.floor((pounds % 1000000) / 1000);
+      const rest = pounds % 1000;
+
+      const parts = [];
+      if (millions) parts.push(millions === 1 ? 'مليون' : millions === 2 ? 'مليونان' : groupToWords(millions) + ' ملايين');
+      if (thousands) parts.push(thousands === 1 ? 'ألف' : thousands === 2 ? 'ألفان' : groupToWords(thousands) + ' آلاف');
+      if (rest) parts.push(groupToWords(rest));
+
+      let result = parts.length ? (parts.join(' و') + ' جنيهاً مصرياً') : 'صفر جنيهاً مصرياً';
+      if (piasters > 0) {
+        result += ' و' + groupToWords(piasters) + (piasters === 1 ? ' قرش' : ' قروش');
+      }
+      return result + ' فقط لا غير.';
+    }
+
+    function runTafkeet() {
+      const val = parseFloat(document.getElementById('tafkeet-amount').value) || 0;
+      document.getElementById('tafkeet-output').textContent = tafkeetArabic(val);
+    }
+
+    function copyTafkeet() {
+      const txt = document.getElementById('tafkeet-output').textContent;
+      copyText(txt, 'تم نسخ التفقيط');
+    }
+
+    function calcShift() {
+      const open = parseFloat(document.getElementById('opening-cash').value) || 0;
+      const sales = parseFloat(document.getElementById('cash-sales').value) || 0;
+      const out = parseFloat(document.getElementById('cash-out').value) || 0;
+      const counted = parseFloat(document.getElementById('counted-cash').value) || 0;
+
+      const expected = open + sales - out;
+      const diff = counted - expected;
+      const stateLabel = diff === 0 ? 'مطابق تماماً' : diff > 0 ? 'زيادة بالدرج' : 'عجز بالدرج';
+
+      document.getElementById('shift-result').innerHTML = `
+        <div style="font-weight:800;color:#6ee7b7;">ملخص الوردية: ${stateLabel}</div>
+        <div class="result-grid">
+          <div class="result-item"><div class="k">المتوقع بالدرج</div><div class="v">${fmt(expected)} ج.م</div></div>
+          <div class="result-item"><div class="k">الفعلي المعدود</div><div class="v">${fmt(counted)} ج.م</div></div>
+          <div class="result-item"><div class="k">الفارق</div><div class="v" style="color:${diff < 0 ? '#fbbf24' : '#34d399'}">${fmt(diff)} ج.م</div></div>
+        </div>
+      `;
+    }
+
+    function parseScaleBarcode() {
+      const raw = (document.getElementById('barcode-input').value || '').trim();
+      const prefixLen = parseInt(document.getElementById('prefix-len').value, 10) || 7;
+      const mode = document.getElementById('scale-mode').value;
+
+      if (!/^\d{13}$/.test(raw)) {
+        document.getElementById('barcode-result').innerHTML = '<div style="color:#fcd34d;font-weight:700;">يرجى إدخال كود EAN-13 مكون من 13 رقماً صحيحاً.</div>';
+        return;
+      }
+
+      const itemCode = raw.slice(0, prefixLen);
+      const valDigits = raw.slice(prefixLen, 12);
+      const checkDigit = raw.slice(12);
+      const numericVal = parseInt(valDigits, 10) || 0;
+      const computed = mode === 'weight' ? (numericVal / 1000).toFixed(3) + ' كجم' : (numericVal / 100).toFixed(2) + ' ج.م';
+
+      document.getElementById('barcode-result').innerHTML = `
+        <div style="font-weight:800;color:#6ee7b7;">تحليل الباركود بنجاح</div>
+        <div class="result-grid">
+          <div class="result-item"><div class="k">كود الصنف / البادئة</div><div class="v">${itemCode}</div></div>
+          <div class="result-item"><div class="k">القيمة المستخرجة</div><div class="v">${computed}</div></div>
+          <div class="result-item"><div class="k">رقم التحقق</div><div class="v">${checkDigit}</div></div>
+        </div>
+      `;
+    }
+
+    function buildWaMessage() {
+      const client = document.getElementById('client-name').value.trim() || 'عميلنا الكريم';
+      const branches = document.getElementById('branches-count').value || '1';
+      const pkg = document.getElementById('pkg-type').value;
+
+      const msg =
+`مرحباً Nuzmi Smart Systems،
+أرغب في طلب عرض تجريبي وتفاصيل نظام: ${pkg}
+النشاط: ${client}
+عدد الفروع: ${branches}
+رقم التواصل: 01002631822`;
+
+      document.getElementById('wa-preview').textContent = msg;
+      document.getElementById('wa-send-link').href =
+        'https://wa.me/201002631822?text=' + encodeURIComponent(msg);
+    }
+
+    calcAvgCost();
+    runTafkeet();
+    calcShift();
+    parseScaleBarcode();
+    buildWaMessage();
+  </script>
+</body>
+</html>
+index.html
+جارٍ عرض "index.html".
